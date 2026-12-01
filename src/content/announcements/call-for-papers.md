@@ -1,14 +1,14 @@
 ---
 slug: call-for-papers
-title: "Call for papers: last date of submission 30 November 2026"
-date: 25 November 2026
-summary: Original manuscripts are invited across all seven research sections, in English and Hindi. Last date of submission is 30 November 2026.
+title: "Call for papers: last date of submission 30 December 2026"
+date: 1 December 2026
+summary: Original manuscripts are invited across all seven research sections, in English and Hindi. Last date of submission is 30 December 2026.
 pinned: true
 ---
 
 The editorial board of International Research Insights: Multidisciplinary e-Journal (ISSN (Online) 2839-7134) invites original manuscripts across all seven research sections.
 
-**Last date of submission: 30 November 2026.**
+**Last date of submission: 30 December 2026.**
 
 ## Sections open
 
