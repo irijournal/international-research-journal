@@ -34,6 +34,7 @@ const links = [
   { label: 'Current Issue', href: '/current' },
   { label: 'Archives', href: '/archives' },
   { label: 'Editorial Board', href: '/editorial-board' },
+  { label: 'Blog', href: '/blog' },
 ];
 ---
 
@@ -54,7 +55,7 @@ const links = [
           </ul>
         </li>
         {links.map((link) => (
-          <li><a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a></li>
+          <li><a href={link.href} aria-current={isCurrent(link.href) || (link.href === '/blog' && currentPath.startsWith('/blog')) ? 'page' : undefined}>{link.label}</a></li>
         ))}
         <li data-dropdown>
           <button type="button" aria-expanded="false">{menus[1].label}<span class="caret" aria-hidden="true"></span></button>

@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import JournalDetails from '../components/JournalDetails.astro';
 import { getCollection } from 'astro:content';
 import { site, mail, issnLine, issueLabel, byOrder, fullJournalName, submitUrl, submitIsExternal } from '../lib/site';
+import { publishedPosts } from '../lib/blog';
+import BlogCard from '../components/BlogCard.astro';
+const latestPosts = (await publishedPosts()).slice(0, 4);
 
 const pages = (await getCollection('pages')).sort(byOrder);
 const authorPages = pages.filter((p) => p.data.navGroup === 'For Authors');
@@ -127,6 +130,15 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
           </ul>
         </section>
 
+        {latestPosts.length > 0 && (
+          <section class="panel" aria-labelledby="blog-h">
+            <h2 id="blog-h">From the Blog <a href="/blog">All explainers</a></h2>
+            <div class="post-grid">
+              {latestPosts.map((post) => <BlogCard post={post} />)}
+            </div>
+          </section>
+        )}
+
         <section class="panel" aria-labelledby="news-h">
           <h2 id="news-h">Announcements <a href="/announcements">All announcements</a></h2>
           <ul class="toc">
@@ -225,6 +237,7 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
             <li><a href="/current">Current Issue</a></li>
             <li><a href="/archives">Archives</a></li>
             <li><a href="/sections">Research Sections</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/announcements">Announcements</a></li>
             <li><a href="/contact">Contact</a></li>
           </ul>

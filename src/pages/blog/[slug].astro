@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+import { publishedPosts, CATEGORIES, readingMinutes, isoDate } from '../../lib/blog';
+import { site, issnLine, submitUrl, submitIsExternal, fullJournalName } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const board = await getCollection('board');
+const member = board.find((m) => m.data.name === post.data.author);
+const category = CATEGORIES.find((c) => c.name === post.data.category) ?? CATEGORIES[0];
+const related = posts.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3);
+const origin = Astro.site ?? new URL('https://internationalresearchinsights.com');
+const url = new URL(`/blog/${post.id}`, origin).toString();
+const home = new URL('/', origin).toString();
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const published = isoDate(post.data.date);
+const modified = isoDate(post.data.updated ?? post.data.date);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const shareUrl = encodeURIComponent(url);
+const shareText = encodeURIComponent(post.data.title);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title.slice(0, 110),
+  description: post.data.description,
+  datePublished: published,
+  dateModified: modified,
+  author: member
+    ? {
+        '@type': 'Person',
+        name: member.data.name,
+        jobTitle: member.data.designation,
+        ...(member.data.institution ? { affiliation: { '@type': 'Organization', name: member.data.institution } } : {}),
+        url: `${home}editorial-board`,
+      }
+    : { '@type': 'Organization', name: `${post.data.author}, International Research Insights`, url: home },
+  publisher: { '@id': `${home}#publisher` },
+  mainEntityOfPage: url,
+  url,
+  image: new URL(post.data.image ?? '/images/og-default.png', origin).toString(),
+  articleSection: post.data.category,
+  keywords: post.data.tags.join(', '),
+  wordCount: words,
+  inLanguage: post.data.lang,
+  isAccessibleForFree: true,
+  isPartOf: { '@type': 'Blog', name: 'Research Insights Blog', url: `${home}blog` },
+};
+---
+
+<Base title={post.data.title} description={post.data.description} ogType="article" image={post.data.image}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta property="article:section" content={post.data.category} />
+    {post.data.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  </Fragment>
+
+  <PageHead
+    eyebrow={post.data.category}
+    title={post.data.title}
+    lede={post.data.description}
+    crumbs={[{ label: 'Blog', href: '/blog' }, { label: category.name, href: `/blog/category/${category.slug}` }, { label: 'Explainer' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <article>
+        <p class="post-meta">
+          By <strong>{member ? <a href="/editorial-board">{post.data.author}</a> : post.data.author}</strong>{member ? `, ${member.data.designation}` : ''}
+          · <time datetime={published}>{post.data.date}</time>
+          {post.data.updated && <> · Updated {post.data.updated}</>}
+          · {readingMinutes(post.body)} min read
+        </p>
+        <div class="prose" lang={post.data.lang}>
+          <Content />
+        </div>
+
+        {post.data.tags.length > 0 && (
+          <p class="tags">{post.data.tags.map((tag) => <span class="badge">{tag}</span>)}</p>
+        )}
+
+        <div class="share">
+          <span>Share this explainer:</span>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
+          <a href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener">X</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">Facebook</a>
+        </div>
+
+        <div class="post-cta">
+          <h2>Publish your research with us</h2>
+          <p>
+            {fullJournalName} ({issnLine()}) is a peer-reviewed, open access journal in English and Hindi.
+            {site.callForPapersDeadline && ` Last date of submission: ${site.callForPapersDeadline}.`}
+          </p>
+          <div class="btn-row" style="margin-top:0.6rem">
+            <a class="btn btn-primary" href={submitUrl} {...external}>Submit Online</a>
+            <a class="btn btn-outline" href="/submission-guidelines">Submission guidelines</a>
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <section aria-labelledby="related-h">
+            <h2 id="related-h" style="font-size:1.15rem">More explainers in {category.name}</h2>
+            <ul class="toc">
+              {related.map((item) => (
+                <li>
+                  <h3><a href={`/blog/${item.id}`}>{item.data.title}</a></h3>
+                  <p>{item.data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
+
+      <aside class="sidebar">
+        <h2>Explore the blog</h2>
+        <ul>
+          <li><a href="/blog">All explainers</a></li>
+          {CATEGORIES.map((c) => <li><a href={`/blog/category/${c.slug}`}>{c.name}</a></li>)}
+        </ul>
+        {category.section && (
+          <>
+            <h2 style="margin-top:1.4rem">Research in this field</h2>
+            <p style="font-size:0.92rem;margin:0"><a href={`/sections/${category.section}`}>{category.name} section of the journal</a></p>
+          </>
+        )}
+        <h2 style="margin-top:1.4rem">Current issue</h2>
+        <p style="font-size:0.92rem;margin:0"><a href="/current">Read the current issue, free</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>

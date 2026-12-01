@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { publishedPosts } from '../lib/blog';
 
 const clean = (value = '') =>
   value
@@ -17,8 +18,16 @@ export async function GET() {
     getCollection('sections'),
     getCollection('board'),
   ]);
+  const posts = await publishedPosts();
 
   const entries = [
+    ...posts.map((item) => ({
+      type: `Blog · ${item.data.category}`,
+      title: item.data.title,
+      summary: item.data.description,
+      url: `/blog/${item.id}`,
+      body: clean(`${item.data.tags.join(' ')} ${item.body}`),
+    })),
     ...articles.map((item) => ({
       type: `${item.data.articleType} · ${item.data.section}`,
       title: item.data.title,

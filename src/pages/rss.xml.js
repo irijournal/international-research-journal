@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import settings from '../data/settings.json';
+import { publishedPosts } from '../lib/blog';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const when = (d) => {
@@ -9,7 +10,7 @@ const when = (d) => {
 
 export async function GET({ site }) {
   const base = (site ?? new URL('https://internationalresearchinsights.com')).origin;
-  const [articles, announcements] = await Promise.all([getCollection('articles'), getCollection('announcements')]);
+  const [articles, announcements, posts] = await Promise.all([getCollection('articles'), getCollection('announcements'), publishedPosts()]);
   const items = [
     ...articles.map((a) => ({
       title: a.data.title,
@@ -17,6 +18,13 @@ export async function GET({ site }) {
       date: when(a.data.publishedDate ?? ''),
       description: `${a.data.authors.join(', ')}. ${a.data.abstract}`,
       category: a.data.articleType,
+    })),
+    ...posts.map((p) => ({
+      title: p.data.title,
+      link: `${base}/blog/${p.id}`,
+      date: when(p.data.date),
+      description: p.data.description,
+      category: p.data.category,
     })),
     ...announcements.map((a) => ({
       title: a.data.title,

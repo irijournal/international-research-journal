@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { publishedPosts, CATEGORIES } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const all = await publishedPosts();
+  return CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category, all } }));
+}
+const { category, all } = Astro.props;
+const posts = all.filter((p) => p.data.category === category.name);
+---
+
+<Base title={`${category.name}: Explainers`} description={`${category.intro} From the Research Insights Blog of International Research Insights.`} noindex={posts.length === 0}>
+  <BlogIndex
+    posts={posts}
+    allPosts={all}
+    title={`${category.name}: Explainers`}
+    lede={category.intro}
+    crumbs={[{ label: 'Blog', href: '/blog' }, { label: category.name }]}
+    activeCategory={category.name}
+  />
+</Base>

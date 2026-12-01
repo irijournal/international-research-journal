@@ -182,6 +182,37 @@ content:
       - { name: pinned, label: Pin to the top, type: boolean }
       - { name: body, label: Notice, type: rich-text }
 
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, date, category, author, draft]
+      primary: title
+    fields:
+      - { name: slug, label: Web address, type: string, required: true, description: "Short, lowercase, words joined by hyphens, for example what-is-peer-review" }
+      - { name: title, label: Title, type: string, required: true, description: "Under about 60 characters. Put the main search words first." }
+      - { name: description, label: Search description, type: text, required: true, description: "120 to 160 characters. Shown in Google results and when the post is shared." }
+      - { name: date, label: Publish date, type: string, required: true, description: "For example 3 December 2026. A post with a future date stays hidden until the website is rebuilt on or after that date." }
+      - { name: updated, label: Updated on, type: string, description: "Optional. For example 10 January 2027." }
+      - { name: author, label: Author, type: string, required: true, description: "Editorial Desk, or the full name of the person who wrote or approved the post, exactly as on the Editorial Board page." }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Research and Publishing, Law and Constitutional Studies, Health and Nursing Sciences, Hindi Language and Literature, "History, Heritage and Culture", Education and Pedagogy, "Society, Economy and Public Policy", "Science, Technology and Environment"]
+      - { name: tags, label: Tags, type: string, list: true, description: "Three to six search keywords" }
+      - name: lang
+        label: Language
+        type: select
+        options:
+          values: [en, hi]
+      - { name: image, label: Share image, type: image, description: "Optional. 1200 x 630 pixels." }
+      - { name: draft, label: Draft (hide from the website), type: boolean }
+      - { name: body, label: Explainer, type: rich-text }
+
   - name: pages
     label: Journal pages and policies
     type: collection

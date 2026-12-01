@@ -101,4 +101,29 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { board, sections, issues, articles, announcements, pages };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.string(),
+    updated: z.string().optional(),
+    author: z.string().default('Editorial Desk'),
+    category: z.enum([
+      'Research and Publishing',
+      'Law and Constitutional Studies',
+      'Health and Nursing Sciences',
+      'Hindi Language and Literature',
+      'History, Heritage and Culture',
+      'Education and Pedagogy',
+      'Society, Economy and Public Policy',
+      'Science, Technology and Environment',
+    ]),
+    tags: z.array(z.string()).default([]),
+    lang: z.enum(['en', 'hi']).default('en'),
+    image: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { board, sections, issues, articles, announcements, pages, blog };

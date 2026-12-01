@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
+import { publishedPosts, PAGE_SIZE } from '../../lib/blog';
+
+const all = await publishedPosts();
+const last = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+---
+
+<Base
+  title="Research Insights Blog: Explainers on Law, Health, Education and Policy"
+  description="Short, clear explainers on Indian law, health and nursing, Hindi literature, history, education, public policy, science and research writing, from International Research Insights."
+>
+  <BlogIndex
+    posts={all.slice(0, PAGE_SIZE)}
+    allPosts={all}
+    title="Research Insights Blog"
+    lede="Short, clear explainers on the questions our research sections work on, and practical guides for writing and publishing research."
+    crumbs={[{ label: 'Blog' }]}
+    page={{ current: 1, last }}
+  />
+</Base>

@@ -200,6 +200,7 @@ main { min-height: 50vh; }
 .sidebar dl { margin: 0; font-size: 0.92rem; }
 .sidebar dt { font-weight: 700; font-size: 0.78rem; color: var(--brand); margin-top: 0.8rem; }
 .sidebar dd { margin: 0.1rem 0 0; overflow-wrap: anywhere; }
+.sidebar p { overflow-wrap: anywhere; }
 .prose { max-width: 46rem; overflow-wrap: break-word; }
 .prose a { overflow-wrap: anywhere; }
 .prose h2 { margin-top: 2rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
@@ -305,6 +306,31 @@ main { min-height: 50vh; }
   .sections-list { columns: 1; }
   .home-left .cover-card img { max-width: 12rem; margin: 0 auto; }
 }
+
+/* ---------------------------------- Blog --------------------------------- */
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+.chip { padding: 0.3rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.85rem; text-decoration: none; color: var(--body); background: #fff; }
+.chip:hover { border-color: var(--brand); color: var(--brand); }
+.chip[aria-current='page'] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.post-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; transition: box-shadow 0.2s ease; }
+.post-card:hover { box-shadow: var(--shadow); }
+.post-card h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+.post-card h3 a { color: var(--ink); text-decoration: none; }
+.post-card h3 a:hover { color: var(--brand); text-decoration: underline; }
+.post-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.post-card .meta { margin-top: auto; padding-top: 0.3rem; }
+.post-cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--slate); }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.post-meta { font-size: 0.9rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 0.8rem; margin-bottom: 1.2rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1.2rem 0 0; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1.4rem 0; font-weight: 700; font-size: 0.9rem; }
+.share a { border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; font-weight: 600; }
+.share a:hover { border-color: var(--brand); background: var(--brand-tint); }
+.post-cta { background: var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+.post-cta h2 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.post-cta p { margin: 0; font-size: 0.94rem; }
 
 /* --------------------------------- People ------------------------------- */
 

@@ -1,0 +1,65 @@
+---
+import PageHead from './PageHead.astro';
+import BlogCard from './BlogCard.astro';
+import { CATEGORIES, type Post } from '../lib/blog';
+import { site, mail, submitUrl, submitIsExternal } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+  allPosts: Post[];
+  title: string;
+  lede: string;
+  crumbs: { label: string; href?: string }[];
+  activeCategory?: string;
+  page?: { current: number; last: number };
+}
+const { posts, allPosts, title, lede, crumbs, activeCategory, page } = Astro.props;
+const counts = new Map(CATEGORIES.map((c) => [c.name, allPosts.filter((p) => p.data.category === c.name).length]));
+const pageHref = (n: number) => (n === 1 ? '/blog' : `/blog/page/${n}`);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<PageHead eyebrow="Research Insights Blog" title={title} lede={lede} crumbs={crumbs} />
+
+<section class="band">
+  <div class="wrap layout-split">
+    <div>
+      <nav class="chips" aria-label="Blog categories">
+        <a class="chip" href="/blog" aria-current={!activeCategory ? 'page' : undefined}>All</a>
+        {CATEGORIES.filter((c) => (counts.get(c.name) ?? 0) > 0).map((c) => (
+          <a class="chip" href={`/blog/category/${c.slug}`} aria-current={activeCategory === c.name ? 'page' : undefined}>{c.name}</a>
+        ))}
+      </nav>
+      {posts.length > 0 ? (
+        <div class="post-grid">
+          {posts.map((post) => <BlogCard post={post} />)}
+        </div>
+      ) : (
+        <p>New explainers in this category are on their way.</p>
+      )}
+      {page && page.last > 1 && (
+        <nav class="pager" aria-label="Blog pages">
+          {page.current > 1 ? <a class="btn btn-outline" href={pageHref(page.current - 1)} rel="prev">Newer explainers</a> : <span></span>}
+          <span class="meta">Page {page.current} of {page.last}</span>
+          {page.current < page.last ? <a class="btn btn-outline" href={pageHref(page.current + 1)} rel="next">Older explainers</a> : <span></span>}
+        </nav>
+      )}
+    </div>
+    <aside class="sidebar">
+      <h2>Categories</h2>
+      <ul>
+        {CATEGORIES.map((c) => (
+          <li><a href={`/blog/category/${c.slug}`}>{c.name} ({counts.get(c.name) ?? 0})</a></li>
+        ))}
+      </ul>
+      <h2 style="margin-top:1.4rem">Publish with us</h2>
+      <p style="font-size:0.92rem">
+        {site.callForPapersDeadline ? `Call for papers: last date of submission ${site.callForPapersDeadline}.` : 'Submissions are open.'}
+        Peer reviewed, open access, in English and Hindi.
+      </p>
+      <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+      <h2 style="margin-top:1.4rem">Write an explainer</h2>
+      <p style="font-size:0.92rem;margin:0">Researchers and teachers can propose a 400-word explainer on their field. Write to <a href={`mailto:${mail('general')}`}>{mail('general')}</a>.</p>
+    </aside>
+  </div>
+</section>

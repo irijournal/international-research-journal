@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { publishedPosts, CATEGORIES } from '../lib/blog';
 
 export async function GET({ site }) {
   const base = (site ?? new URL('https://example.org')).origin;
@@ -10,6 +11,7 @@ export async function GET({ site }) {
     getCollection('sections'),
   ]);
 
+  const posts = await publishedPosts();
   const iso = (d) => {
     const t = new Date(`${d} UTC`);
     return Number.isNaN(t.getTime()) ? undefined : t.toISOString().slice(0, 10);
@@ -18,6 +20,8 @@ export async function GET({ site }) {
     ...pages.map((p) => [`/${p.id}`, iso(p.data.updated)]),
     ...articles.map((a) => [`/articles/${a.id}`, iso(a.data.publishedDate ?? '')]),
     ...announcements.map((a) => [`/announcements/${a.id}`, iso(a.data.date)]),
+    ...posts.map((p) => [`/blog/${p.id}`, iso(p.data.updated ?? p.data.date)]),
+    ['/blog', posts[0] ? iso(posts[0].data.date) : undefined],
   ]);
   const urls = [
     '/',
@@ -31,6 +35,9 @@ export async function GET({ site }) {
     ...issues.map((i) => `/archives/${i.id}`),
     ...announcements.map((a) => `/announcements/${a.id}`),
     ...sections.map((s) => `/sections/${s.id}`),
+    '/blog',
+    ...CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.name)).map((c) => `/blog/category/${c.slug}`),
+    ...posts.map((p) => `/blog/${p.id}`),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
