@@ -1,5 +1,6 @@
 ---
 title: "Digital Health in India: ABHA and the Ayushman Bharat Digital Mission"
+seoTitle: "ABHA and the Ayushman Bharat Digital Mission"
 description: "The Ayushman Bharat Digital Mission links health records through a digital ID called ABHA. Learn how it works, its benefits and privacy questions."
 date: 1 December 2026
 author: Editorial Desk

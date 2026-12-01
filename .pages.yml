@@ -193,6 +193,7 @@ content:
     fields:
       - { name: slug, label: Web address, type: string, required: true, description: "Short, lowercase, words joined by hyphens, for example what-is-peer-review" }
       - { name: title, label: Title, type: string, required: true, description: "Under about 60 characters. Put the main search words first." }
+      - { name: seoTitle, label: Search title (optional), type: string, description: "Only if the title is long. A shorter version, under about 50 characters, shown in Google results." }
       - { name: description, label: Search description, type: text, required: true, description: "120 to 160 characters. Shown in Google results and when the post is shared." }
       - { name: date, label: Publish date, type: string, required: true, description: "For example 3 December 2026. A post with a future date stays hidden until the website is rebuilt on or after that date." }
       - { name: updated, label: Updated on, type: string, description: "Optional. For example 10 January 2027." }

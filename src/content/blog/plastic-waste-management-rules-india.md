@@ -1,5 +1,6 @@
 ---
 title: "Plastic Waste in India: Rules, Bans and Extended Producer Responsibility"
+seoTitle: "Plastic Waste Rules and Single-Use Plastic Ban in India"
 description: "India banned many single-use plastics in 2022 and requires producers to manage plastic waste. Learn what the rules say and what still needs to change."
 date: 1 December 2026
 author: Editorial Desk

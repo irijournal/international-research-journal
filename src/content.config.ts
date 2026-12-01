@@ -53,6 +53,7 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     authors: z.array(z.string()),
     affiliations: z.array(z.string()).optional(),
     abstract: z.string(),
@@ -105,6 +106,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.string(),
     updated: z.string().optional(),

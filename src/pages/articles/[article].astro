@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection, render } from 'astro:content';
@@ -85,7 +86,7 @@ const articleLd = {
 };
 ---
 
-<Base title={article.data.title} description={snippet(article.data.abstract, 160)} ogType="article">
+<Base title={article.data.title} seoTitle={article.data.seoTitle} description={snippet(article.data.abstract, 160)} ogType="article" image={fs.existsSync(`public/og/articles/${article.id}.jpg`) ? `/og/articles/${article.id}.jpg` : undefined} imageAlt={article.data.title}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
     <meta property="article:published_time" content={isoDate} />

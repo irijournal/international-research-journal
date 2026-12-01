@@ -14,7 +14,8 @@ const articles = (await getCollection('articles'))
 
 <Base
   title={`Current issue: Volume ${issue.data.volume}, Issue ${issue.data.number}`}
-  description={issue.data.summary}
+  description={`Read the current issue of International Research Insights free online. ${issue.data.summary}`}
+  canonicalPath={`/archives/${issue.id}`}
 >
   <PageHead
     eyebrow={`${issue.data.period} ${issue.data.year}`}

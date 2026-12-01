@@ -1,5 +1,6 @@
 ---
 title: 'Beyond the Ballot: M. N. Roy''s Theory of Organised Democracy and the Problem of Popular Sovereignty in India'
+seoTitle: "M. N. Roy's Organised Democracy and Popular Sovereignty"
 authors:
 - Puru Sharma
 affiliations:

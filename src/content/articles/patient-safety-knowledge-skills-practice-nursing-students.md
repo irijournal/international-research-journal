@@ -1,5 +1,6 @@
 ---
 title: A Study to Assess Knowledge, Skills and Practice Regarding Patient Safety among B.Sc. Nursing Students of Regional College of Nursing, Guwahati, Assam
+seoTitle: "Patient Safety Knowledge and Practice of Nursing Students"
 authors:
 - Dr. Ramavatar Singh Tyagi
 affiliations:

@@ -1,5 +1,6 @@
 ---
 title: "Gig and Platform Workers in India: Work, Rights and Social Security"
+seoTitle: "Gig and Platform Workers in India: Rights"
 description: "Delivery riders, cab drivers and app-based workers form India's growing gig economy. Learn how their work is organised, the risks they face and emerging protections."
 date: 1 December 2026
 author: Editorial Desk

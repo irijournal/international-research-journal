@@ -1,5 +1,6 @@
 ---
 title: A Study to Assess the Level of Stress among B.Sc. Nursing Students in a Selected Nursing Institute of Guwahati, Assam
+seoTitle: "Stress among B.Sc. Nursing Students in Guwahati, Assam"
 authors:
 - Jaiprakash Tyagi
 affiliations:

@@ -1,9 +1,10 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection, render } from 'astro:content';
 import { publishedPosts, CATEGORIES, readingMinutes, isoDate } from '../../lib/blog';
-import { site, issnLine, submitUrl, submitIsExternal, fullJournalName } from '../../lib/site';
+import { site, mail, issnLine, submitUrl, submitIsExternal, fullJournalName } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -15,7 +16,16 @@ const { Content } = await render(post);
 const board = await getCollection('board');
 const member = board.find((m) => m.data.name === post.data.author);
 const category = CATEGORIES.find((c) => c.name === post.data.category) ?? CATEGORIES[0];
-const related = posts.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3);
+// Related posts rotate through the category, so every explainer receives links from others.
+const sameCategory = posts.filter((p) => p.data.category === post.data.category);
+const at = sameCategory.findIndex((p) => p.id === post.id);
+const related = [1, 2, 3].map((k) => sameCategory[(at + k) % sameCategory.length]).filter((p, i, a) => p && p.id !== post.id && a.indexOf(p) === i);
+const others = posts.filter((p) => p.data.category !== post.data.category);
+const globalAt = posts.findIndex((p) => p.id === post.id);
+const elsewhere = others.length ? [others[globalAt % others.length], others[(globalAt + 7) % others.length]].filter((p, i, a) => a.indexOf(p) === i) : [];
+// Each post has its own share image when one has been generated (production/seo/make-og-images.mjs).
+const ogFile = `/og/blog/${post.id}.jpg`;
+const ogImage = post.data.image ?? (fs.existsSync(`public${ogFile}`) ? ogFile : undefined);
 const origin = Astro.site ?? new URL('https://internationalresearchinsights.com');
 const url = new URL(`/blog/${post.id}`, origin).toString();
 const home = new URL('/', origin).toString();
@@ -45,7 +55,7 @@ const ld = {
   publisher: { '@id': `${home}#publisher` },
   mainEntityOfPage: url,
   url,
-  image: new URL(post.data.image ?? '/images/og-default.png', origin).toString(),
+  image: new URL(ogImage ?? '/images/og-default.png', origin).toString(),
   articleSection: post.data.category,
   keywords: post.data.tags.join(', '),
   wordCount: words,
@@ -55,7 +65,7 @@ const ld = {
 };
 ---
 
-<Base title={post.data.title} description={post.data.description} ogType="article" image={post.data.image}>
+<Base title={post.data.title} seoTitle={post.data.seoTitle} description={post.data.description} ogType="article" image={ogImage} imageAlt={post.data.title} lang={post.data.lang}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     {published && <meta property="article:published_time" content={published} />}
@@ -96,6 +106,10 @@ const ld = {
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">Facebook</a>
         </div>
 
+        <p class="post-note">
+          <strong>About this explainer.</strong> Prepared by the {post.data.author === 'Editorial Desk' ? 'Editorial Desk of International Research Insights' : post.data.author} from official documents and published research, as a starting point for students and researchers. Spotted an error or an update? Write to <a href={`mailto:${mail('general')}`}>{mail('general')}</a>.
+        </p>
+
         <div class="post-cta">
           <h2>Publish your research with us</h2>
           <p>
@@ -116,6 +130,20 @@ const ld = {
                 <li>
                   <h3><a href={`/blog/${item.id}`}>{item.data.title}</a></h3>
                   <p>{item.data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {elsewhere.length > 0 && (
+          <section aria-labelledby="elsewhere-h">
+            <h2 id="elsewhere-h" style="font-size:1.15rem;margin-top:1.6rem">From other sections</h2>
+            <ul class="toc">
+              {elsewhere.map((item) => (
+                <li>
+                  <span class="badge">{item.data.category}</span>
+                  <h3><a href={`/blog/${item.id}`}>{item.data.title}</a></h3>
                 </li>
               ))}
             </ul>

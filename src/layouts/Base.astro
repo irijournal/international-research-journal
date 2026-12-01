@@ -14,12 +14,24 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
+  /** Shorter title for search results, when the display title is long. */
+  seoTitle?: string;
+  /** Site-relative canonical path, when another URL is the main copy of this page. */
+  canonicalPath?: string;
+  /** Page language, for Hindi pages. */
+  lang?: 'en' | 'hi';
 }
 
-const { title, description, ogType = 'website', fullTitle, image = '/images/og-default.png', imageAlt, noindex = false } = Astro.props;
+const { title, description, ogType = 'website', fullTitle, image = '/images/og-default.png', imageAlt, noindex = false, seoTitle, canonicalPath, lang = 'en' } = Astro.props;
 const origin = Astro.site ?? new URL('https://internationalresearchinsights.com');
-const pageTitle = fullTitle ?? `${title} | International Research Insights`;
-const canonical = new URL(Astro.url.pathname, origin).toString();
+// Search results show roughly 60-65 characters, so the brand suffix shrinks or drops when the title is long.
+const fitTitle = (t: string) => {
+  const full = `${t} | International Research Insights`;
+  const short = `${t} | IRI Journal`;
+  return full.length <= 65 ? full : short.length <= 65 ? short : t;
+};
+const pageTitle = fullTitle ?? fitTitle((seoTitle ?? title).trim());
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, origin).toString();
 const imageUrl = new URL(image, origin).toString();
 const home = new URL('/', origin).toString();
 const metaDescription = snippet(description, 160);
@@ -71,7 +83,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,10 +100,10 @@ const structuredData = {
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={fullJournalName} />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
     <meta property="og:image" content={imageUrl} />
-    {image === '/images/og-default.png' && <meta property="og:image:width" content="1200" />}
-    {image === '/images/og-default.png' && <meta property="og:image:height" content="630" />}
+    {(image === '/images/og-default.png' || image.startsWith('/og/')) && <meta property="og:image:width" content="1200" />}
+    {(image === '/images/og-default.png' || image.startsWith('/og/')) && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={imageAlt ?? `${fullJournalName}, ISSN (Online) ${site.issnOnline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -103,10 +115,9 @@ const structuredData = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" /></noscript>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <slot name="head" />
   </head>

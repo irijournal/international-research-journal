@@ -1,5 +1,6 @@
 ---
 title: "Adolescent Mental Health and Exam Stress: A Guide for Families and Schools"
+seoTitle: "Exam Stress and Adolescent Mental Health"
 description: "Adolescence brings pressure from exams, peers and the future. Learn the signs of distress, how to support young people and where to find help in India."
 date: 1 December 2026
 author: Editorial Desk

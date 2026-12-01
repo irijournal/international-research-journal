@@ -1,5 +1,6 @@
 ---
 title: "Needle-Stick Injuries among Nurses: Risks, Prevention and Response"
+seoTitle: "Needle-Stick Injuries in Nurses: Prevention"
 description: "Needle-stick injuries can transmit hepatitis B, hepatitis C and HIV to health workers. Learn how to prevent them and what to do immediately after one."
 date: 1 December 2026
 author: Editorial Desk

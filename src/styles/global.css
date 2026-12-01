@@ -328,6 +328,7 @@ main { min-height: 50vh; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1.4rem 0; font-weight: 700; font-size: 0.9rem; }
 .share a { border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; font-weight: 600; }
 .share a:hover { border-color: var(--brand); background: var(--brand-tint); }
+.post-note { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: 1.4rem; }
 .post-cta { background: var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
 .post-cta h2 { font-size: 1.1rem; margin-bottom: 0.4rem; }
 .post-cta p { margin: 0; font-size: 0.94rem; }

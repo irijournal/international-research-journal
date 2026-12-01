@@ -1,5 +1,6 @@
 ---
 title: 'Neuropsychiatric Disorders: A Comprehensive Overview'
+seoTitle: "Neuropsychiatric Disorders: A Comprehensive Overview"
 authors:
 - Akhileshar Prasad Mishra
 affiliations:

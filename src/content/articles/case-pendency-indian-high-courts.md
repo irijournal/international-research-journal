@@ -1,5 +1,6 @@
 ---
 title: A Quinquennial Empirical Analysis of Case Pendency in Indian High Courts and the Imperative for Expedited Adjudication
+seoTitle: "Case Pendency in Indian High Courts: A Five-Year Analysis"
 authors:
 - Dr. Ravi Kumar
 affiliations:
