@@ -17,7 +17,7 @@ const crumbLd = {
   itemListElement: trail.map((c, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: i === trail.length - 1 && !c.href ? title : c.label,
+    name: i === trail.length - 1 && !c.href && c.label.endsWith('…') ? title : c.label,
     item: c.href ? new URL(c.href, origin).toString() : here,
   })),
 };

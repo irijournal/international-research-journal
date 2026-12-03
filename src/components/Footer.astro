@@ -40,6 +40,9 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
         <h2>For Authors</h2>
         <ul>
           <li><a href={submitUrl} {...external}>Submit Online</a></li>
+          <li><a href="/for-authors">Guide for Authors</a></li>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/hindi-shodh-patra-prakashan">हिंदी में प्रकाशन</a></li>
           {authorPages.map((p) => (
             <li><a href={`/${p.id}`}>{p.data.navLabel}</a></li>
           ))}

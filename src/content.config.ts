@@ -95,6 +95,7 @@ const pages = defineCollection({
     title: z.string(),
     navLabel: z.string(),
     navGroup: z.enum(['About', 'For Authors', 'Standalone', 'Footer only']),
+    seoTitle: z.string().optional(),
     summary: z.string(),
     updated: z.string(),
     order: z.number().default(50),

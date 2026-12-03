@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { site, issnLine, byOrder, submitUrl, submitIsExternal, fullJournalName } from '../lib/site';
+import { publishedPosts } from '../lib/blog';
+
+const sections = (await getCollection('sections')).sort(byOrder);
+const authorPages = (await getCollection('pages')).filter((p) => p.data.navGroup === 'For Authors').sort(byOrder);
+const guides = (await publishedPosts()).filter((p) => p.data.category === 'Research and Publishing').slice(0, 8);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const deadline = site.callForPapersDeadline;
+
+const faqs = [
+  { q: 'Is there a fee to submit a paper?', a: 'No. There is no charge at submission, during review or if a paper is not accepted. A processing charge applies only after acceptance, from ₹1,500 for a single author.' },
+  { q: 'How long does peer review take?', a: 'Every submission is acknowledged within two working days and screened within seven working days. Papers sent for review are read by two reviewers over about three to four weeks. The target time to a first decision is about five weeks.' },
+  { q: 'Can I submit my paper in Hindi?', a: 'Yes. Papers are accepted in English and Hindi in every section. Hindi papers are reviewed by Hindi-speaking referees and published with an English title, abstract and keywords.' },
+  { q: 'Is the journal peer reviewed?', a: 'Yes. Every paper that passes editorial screening goes through double anonymous peer review by two reviewers, and reviewer reports are shared with the author with the decision.' },
+  { q: 'Does the journal have an ISSN?', a: `Yes. ${fullJournalName} has ${issnLine()}.` },
+  { q: 'Can research scholars and students submit?', a: 'Yes. Research scholars, students, teachers and practitioners can submit. Every paper is judged by the same standards of originality, method and clarity.' },
+  { q: 'Will I receive a certificate of publication?', a: 'Yes. Every author of a published paper receives an e-certificate of publication.' },
+  { q: 'How do I submit?', a: 'Prepare an anonymous manuscript, a title page and a signed author declaration, then upload them through the online submission form. You will receive a manuscript number by email.' },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Guide for Authors"
+  seoTitle="Publish Your Research Paper: Guide for Authors"
+  description={`Submit your research paper to a peer-reviewed, open access journal (${issnLine()}). English or Hindi, first reply in 7 working days, fee only after acceptance.`}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <PageHead
+    eyebrow="For authors"
+    title="Publish your research paper with International Research Insights"
+    lede={`A peer-reviewed, open access journal (${issnLine()}) publishing research in English and Hindi across seven sections. Submit online; nothing is charged unless your paper is accepted.`}
+    crumbs={[{ label: 'For Authors' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div>
+        <div class="prose" style="max-width:none">
+          {deadline && (
+            <p class="post-cta" style="margin-top:0"><strong>Call for papers:</strong> last date of submission {deadline}. <a href="/call-for-papers">See the call for papers</a>.</p>
+          )}
+
+          <h2>Why publish with us</h2>
+          <ul>
+            <li><strong>Double anonymous peer review</strong> by two reviewers, with reports shared with every decision.</li>
+            <li><strong>A written first response within seven working days</strong> of submission, never silence.</li>
+            <li><strong>English or Hindi</strong>, in every section, with English abstracts for Hindi papers.</li>
+            <li><strong>Open access:</strong> every article is free to read and published under {site.licence}.</li>
+            <li><strong>{issnLine()}</strong>, with volume, issue, page numbers and a permanent web address for every article.</li>
+            <li><strong>Processing charges only after acceptance</strong>, and an e-certificate of publication for every author.</li>
+          </ul>
+
+          <h2>How to submit in four steps</h2>
+          <ol>
+            <li><strong>Prepare three files:</strong> an anonymous manuscript, a title page and a signed author declaration. See the <a href="/submission-guidelines">submission guidelines</a> and the <a href="/author-declaration">author declaration</a>.</li>
+            <li><strong>Check the basics:</strong> a clear research question, an abstract of 150 to 250 words, consistent referencing and the word limit for your article type.</li>
+            <li><strong>Submit online</strong> through the <a href={submitUrl} {...external}>submission form</a>, choosing your section and article type.</li>
+            <li><strong>Watch your email:</strong> you will receive an acknowledgement with a manuscript number within two working days.</li>
+          </ol>
+
+          <h2>What we publish</h2>
+          <table>
+            <thead><tr><th>Article type</th><th>Length (words, excluding references)</th></tr></thead>
+            <tbody>
+              <tr><td>Research article</td><td>4,000 to 8,000</td></tr>
+              <tr><td>Review article</td><td>5,000 to 9,000</td></tr>
+              <tr><td>Case comment</td><td>2,500 to 5,000</td></tr>
+              <tr><td>Short communication</td><td>1,500 to 3,000</td></tr>
+              <tr><td>Book review</td><td>1,000 to 2,000</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Choose your section</h2>
+          <ul>
+            {sections.map((s) => <li><a href={`/sections/${s.id}`}>{s.data.title}</a>: {s.data.summary.split('.')[0]}.</li>)}
+          </ul>
+          <p>Writing in Hindi? Read <a href="/hindi-shodh-patra-prakashan">हिंदी में शोध-पत्र प्रकाशित करें</a>.</p>
+
+          <h2>From submission to publication</h2>
+          <ol>
+            <li>Acknowledgement with a manuscript number: within two working days.</li>
+            <li>Editorial screening for scope, structure, referencing and similarity: within seven working days.</li>
+            <li>Double anonymous review by two reviewers: about three to four weeks.</li>
+            <li>Decision with reviewer reports: accept, minor revision, revise and resubmit, or reject.</li>
+            <li>Revision, copy editing and proof approval by the author.</li>
+            <li>Online publication with volume, issue and page numbers.</li>
+          </ol>
+
+          <h2>Frequently asked questions</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+
+          <h2>Guides for writing your paper</h2>
+          <ul>
+            {guides.map((g) => <li><a href={`/blog/${g.id}`}>{g.data.title}</a></li>)}
+          </ul>
+          <p><a href="/blog/category/research-and-publishing">All research and publishing guides</a></p>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>Submit your paper</h2>
+        <p style="font-size:0.92rem">{deadline ? `Last date of submission: ${deadline}. ` : ''}Fee only after acceptance.</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <h2 style="margin-top:1.4rem">Author pages</h2>
+        <ul>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          {authorPages.map((p) => <li><a href={`/${p.id}`}>{p.data.navLabel}</a></li>)}
+          <li><a href="/hindi-shodh-patra-prakashan">हिंदी में प्रकाशन</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

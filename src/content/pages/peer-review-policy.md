@@ -3,6 +3,7 @@ slug: peer-review-policy
 title: Peer Review Policy
 navLabel: Peer Review Policy
 navGroup: For Authors
+seoTitle: "Double Anonymous Peer Review: How We Review Papers"
 summary: The double anonymous review model used by the journal, the criteria reviewers apply, decision categories, timelines and the appeals process.
 updated: 5 August 2026
 order: 30

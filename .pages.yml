@@ -226,6 +226,7 @@ content:
       - { name: slug, label: Web address, type: string, required: true, description: "Changing this changes the page link. Existing pages should keep their address." }
       - { name: title, label: Page title, type: string, required: true }
       - { name: navLabel, label: Menu label, type: string, required: true }
+      - { name: seoTitle, label: Search title (optional), type: string, description: "A shorter, more clickable title for Google results, under about 50 characters." }
       - name: navGroup
         label: Where it appears in the menu
         type: select

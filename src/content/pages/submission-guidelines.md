@@ -3,7 +3,8 @@ slug: submission-guidelines
 title: Submission Guidelines
 navLabel: Submission Guidelines
 navGroup: For Authors
-summary: How to prepare and send a manuscript to International Research Insights, including file structure, word limits, referencing, anonymisation and the covering letter.
+seoTitle: "How to Submit a Research Paper: Author Guidelines"
+summary: "Step-by-step guide to preparing and submitting your research paper: files, word limits, referencing, anonymisation and the online submission form."
 updated: 25 November 2026
 order: 10
 ---

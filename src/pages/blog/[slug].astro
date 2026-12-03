@@ -78,7 +78,7 @@ const ld = {
     eyebrow={post.data.category}
     title={post.data.title}
     lede={post.data.description}
-    crumbs={[{ label: 'Blog', href: '/blog' }, { label: category.name, href: `/blog/category/${category.slug}` }, { label: 'Explainer' }]}
+    crumbs={[{ label: 'Blog', href: '/blog' }, { label: category.name, href: `/blog/category/${category.slug}` }, { label: (post.data.seoTitle ?? post.data.title).length > 48 ? `${(post.data.seoTitle ?? post.data.title).slice(0, 46).replace(/\s+\S*$/, '')}…` : (post.data.seoTitle ?? post.data.title) }]}
   />
 
   <section class="band">
@@ -89,6 +89,11 @@ const ld = {
           · <time datetime={published}>{post.data.date}</time>
           {post.data.updated && <> · Updated {post.data.updated}</>}
           · {readingMinutes(post.body)} min read
+        </p>
+        <p class="post-submit">
+          {post.data.lang === 'hi' ? 'इस विषय पर शोध कर रहे हैं? ' : `Researching ${category.section ? category.name : 'a paper'}? `}
+          <a href={category.section ? `/sections/${category.section}` : '/for-authors'}>{post.data.lang === 'hi' ? 'अपना शोध-पत्र प्रकाशित करें' : 'Publish it with us'}</a>
+          {post.data.lang === 'hi' ? ' · शुल्क केवल स्वीकृति के बाद।' : ' · peer reviewed, fee only after acceptance.'}
         </p>
         <div class="prose" lang={post.data.lang}>
           <Content />

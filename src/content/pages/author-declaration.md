@@ -3,6 +3,7 @@ slug: author-declaration
 title: Author Declaration and Copyright Form
 navLabel: Author Declaration
 navGroup: For Authors
+seoTitle: "Author Declaration and Copyright Form for Submission"
 summary: The covering letter and declaration text to submit with every manuscript, covering originality, authorship, ethics, funding, conflicts and the publishing licence.
 updated: 5 August 2026
 order: 20

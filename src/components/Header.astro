@@ -25,7 +25,10 @@ const menus = [
   {
     label: 'For Authors',
     items: [
+      { label: 'Guide for Authors', href: '/for-authors' },
+      { label: 'Call for Papers', href: '/call-for-papers' },
       ...authorPages.map((p) => ({ label: p.data.navLabel, href: `/${p.id}` })),
+      { label: 'हिंदी में प्रकाशन', href: '/hindi-shodh-patra-prakashan' },
       { label: 'Submit Online', href: submitUrl },
     ],
   },
@@ -94,7 +97,7 @@ const links = [
     <div class="wrap notice-inner">
       <span><strong>Call for papers:</strong> last date of submission {site.callForPapersDeadline}.</span>
       <a href={submitUrl} {...external}>Submit online</a>
-      {callForPapers && <a href={`/announcements/${callForPapers.id}`}>Details</a>}
+      <a href="/call-for-papers">Details</a>
     </div>
   </div>
 )}

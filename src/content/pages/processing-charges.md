@@ -3,7 +3,8 @@ slug: processing-charges
 title: Processing Charges
 navLabel: Processing Charges
 navGroup: For Authors
-summary: What it costs to publish an accepted paper, when the charge is payable, and what it covers. There is no charge at submission, during review or if a paper is not accepted.
+seoTitle: "Processing Charges: Pay Only After Acceptance"
+summary: "Processing charges are payable only after acceptance, from ₹1,500 for a single author. Nothing at submission, during review or if a paper is not accepted."
 updated: 25 November 2026
 order: 15
 ---

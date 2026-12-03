@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection, render } from 'astro:content';
-import { mail } from '../../lib/site';
+import { site, submitUrl, submitIsExternal } from '../../lib/site';
+import { publishedPosts } from '../../lib/blog';
 
 export async function getStaticPaths() {
   const sections = await getCollection('sections');
@@ -18,19 +19,34 @@ export async function getStaticPaths() {
 
 const { section, articles } = Astro.props;
 const { Content } = await render(section);
+const explainers = (await publishedPosts()).filter((p) => p.data.category === section.data.title).slice(0, 6);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const blogSlug = section.id;
 ---
 
-<Base title={section.data.title} description={section.data.summary}>
+<Base
+  title={section.data.title}
+  seoTitle={`${section.data.title}: Call for Papers`}
+  description={`Publish research in ${section.data.title}: double anonymous peer review, English or Hindi, first reply in 7 working days, fee only after acceptance.`}
+>
   <PageHead
     eyebrow="Research section"
     title={section.data.title}
     lede={section.data.summary}
-    crumbs={[{ label: 'Research sections', href: '/sections' }, { label: section.data.title }]}
+    crumbs={[{ label: 'Research Sections', href: '/sections' }, { label: section.data.title }]}
   />
 
   <section class="band">
     <div class="wrap layout-split">
       <div>
+        <div class="post-cta" style="margin-top:0">
+          <h2>Call for papers: {section.data.title}</h2>
+          <p>{site.callForPapersDeadline ? `Last date of submission: ${site.callForPapersDeadline}. ` : ''}Research articles, reviews, case comments, short communications and book reviews, in English or Hindi. Processing charges only after acceptance.</p>
+          <div class="btn-row" style="margin-top:0.6rem">
+            <a class="btn btn-primary" href={submitUrl} {...external}>Submit to this section</a>
+            <a class="btn btn-outline" href="/for-authors">Guide for authors</a>
+          </div>
+        </div>
         <div class="prose">
           <Content />
         </div>
@@ -50,16 +66,33 @@ const { Content } = await render(section);
           <div class="cite-box">
             <p style="margin-bottom:0">
               No article has completed review in this section yet. The section opened with the founding issue and is
-              accepting manuscripts now. Send yours to <a href={`mailto:${mail('submissions')}`}>{mail('submissions')}</a>
-              with the section named in the subject line.
+              accepting manuscripts now. <a href={submitUrl} {...external}>Submit yours online</a> and choose this section in the form.
             </p>
           </div>
+        )}
+
+        {explainers.length > 0 && (
+          <>
+            <h2 style="margin-top:2.5rem">Explainers in this field</h2>
+            <ul class="toc">
+              {explainers.map((p) => (
+                <li>
+                  <h3><a href={`/blog/${p.id}`}>{p.data.title}</a></h3>
+                  <p>{p.data.description}</p>
+                </li>
+              ))}
+            </ul>
+            <p style="margin-top:1rem"><a href={`/blog/category/${blogSlug}`}>All {section.data.title} explainers</a></p>
+          </>
         )}
       </div>
 
       <aside class="sidebar">
-        <h2>Writing for this section</h2>
+        <h2>Submit your paper</h2>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <h2 style="margin-top:1.4rem">Writing for this section</h2>
         <ul>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
           <li><a href="/submission-guidelines">Submission guidelines</a></li>
           <li><a href="/peer-review-policy">How review works</a></li>
           <li><a href="/publication-ethics">Publication ethics</a></li>

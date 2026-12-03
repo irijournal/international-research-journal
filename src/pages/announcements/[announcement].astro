@@ -16,7 +16,7 @@ const { announcement } = Astro.props;
 const { Content } = await render(announcement);
 ---
 
-<Base title={announcement.data.title} description={announcement.data.summary} ogType="article">
+<Base title={announcement.data.title} description={announcement.data.summary} ogType="article" canonicalPath={announcement.id === 'call-for-papers' ? '/call-for-papers' : undefined}>
   <PageHead
     eyebrow={announcement.data.date}
     title={announcement.data.title}

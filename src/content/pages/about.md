@@ -3,6 +3,7 @@ slug: about
 title: About the Journal
 navLabel: About the Journal
 navGroup: About
+seoTitle: "About the Journal: Peer-Reviewed, Open Access, ISSN 2839-7134"
 summary: The purpose, scope, standards and governance of International Research Insights, a double anonymous peer reviewed, open access multidisciplinary e-journal published quarterly online.
 updated: 5 August 2026
 order: 10

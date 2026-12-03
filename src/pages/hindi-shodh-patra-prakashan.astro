@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { site, submitUrl, submitIsExternal } from '../lib/site';
+
+const hindiPosts = (await getCollection('blog')).filter((p) => p.data.lang === 'hi' && !p.data.draft);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const deadline = site.callForPapersDeadline;
+const months: Record<string, string> = { January: 'जनवरी', February: 'फ़रवरी', March: 'मार्च', April: 'अप्रैल', May: 'मई', June: 'जून', July: 'जुलाई', August: 'अगस्त', September: 'सितंबर', October: 'अक्टूबर', November: 'नवंबर', December: 'दिसंबर' };
+const deadlineHi = deadline ? deadline.replace(/[A-Za-z]+/, (m) => months[m] ?? m) : '';
+
+const faqs = [
+  { q: 'क्या शोध-पत्र जमा करने का कोई शुल्क है?', a: 'नहीं। शोध-पत्र जमा करते समय, समीक्षा के दौरान या अस्वीकृति पर कोई शुल्क नहीं है। प्रकाशन शुल्क केवल स्वीकृति के बाद देय है।' },
+  { q: 'क्या हिंदी में शोध-पत्र स्वीकार किए जाते हैं?', a: 'हाँ। सभी सात शोध खंडों में हिंदी और अंग्रेज़ी, दोनों भाषाओं में शोध-पत्र स्वीकार किए जाते हैं।' },
+  { q: 'समीक्षा कैसे होती है?', a: 'संपादकीय जाँच के बाद शोध-पत्र दो समीक्षकों द्वारा दोहरी अनाम सहकर्मी समीक्षा से गुज़रता है। हिंदी शोध-पत्रों की समीक्षा हिंदी जानने वाले समीक्षक करते हैं।' },
+  { q: 'क्या पत्रिका का ISSN है?', a: `हाँ। पत्रिका का ISSN (ऑनलाइन) ${site.issnOnline} है।` },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'hi',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="हिंदी में शोध-पत्र प्रकाशित करें"
+  seoTitle="हिंदी शोध-पत्र प्रकाशन: सहकर्मी-समीक्षित पत्रिका"
+  description={`हिंदी में अपना शोध-पत्र सहकर्मी-समीक्षित, ओपन एक्सेस पत्रिका (ISSN ${site.issnOnline}) में प्रकाशित करें। ऑनलाइन जमा करें; शुल्क केवल स्वीकृति के बाद।`}
+  lang="hi"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <PageHead
+    eyebrow="लेखकों के लिए"
+    title="हिंदी में शोध-पत्र प्रकाशित करें"
+    lede={`International Research Insights (ISSN ${site.issnOnline}) एक सहकर्मी-समीक्षित, ओपन एक्सेस पत्रिका है, जो हिंदी और अंग्रेज़ी में शोध प्रकाशित करती है।`}
+    crumbs={[{ label: 'For Authors', href: '/for-authors' }, { label: 'हिंदी में प्रकाशन' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div>
+        <div class="prose" lang="hi" style="max-width:none">
+          <div class="post-cta" style="margin-top:0">
+            <h2>अपना शोध-पत्र भेजें</h2>
+            <p>{deadlineHi ? `शोध-पत्र जमा करने की अंतिम तिथि: ${deadlineHi}। ` : ''}प्रकाशन शुल्क केवल स्वीकृति के बाद।</p>
+            <div class="btn-row" style="margin-top:0.6rem">
+              <a class="btn btn-primary" href={submitUrl} {...external}>ऑनलाइन जमा करें</a>
+              <a class="btn btn-outline" href="/submission-guidelines">दिशानिर्देश (अंग्रेज़ी में)</a>
+            </div>
+          </div>
+
+          <h2>हमारी पत्रिका क्यों चुनें</h2>
+          <ul>
+            <li><strong>दोहरी अनाम सहकर्मी समीक्षा:</strong> दो समीक्षक, और हर निर्णय के साथ समीक्षा-रिपोर्ट।</li>
+            <li><strong>सात कार्यदिवसों में लिखित उत्तर।</strong></li>
+            <li><strong>हिंदी शोध के लिए विशेष ध्यान:</strong> हिंदी जानने वाले समीक्षक, और अंग्रेज़ी शीर्षक, सारांश व कीवर्ड के साथ प्रकाशन, ताकि आपका शोध दुनिया भर में खोजा और उद्धृत किया जा सके।</li>
+            <li><strong>ओपन एक्सेस:</strong> हर लेख सभी पाठकों के लिए निःशुल्क पढ़ने योग्य।</li>
+            <li><strong>ISSN (ऑनलाइन) {site.issnOnline}</strong>, खंड, अंक और पृष्ठ संख्या के साथ स्थायी वेब पता।</li>
+            <li><strong>प्रत्येक लेखक को प्रकाशन का ई-प्रमाणपत्र।</strong></li>
+          </ul>
+
+          <h2>किन विषयों पर</h2>
+          <p>हिंदी भाषा एवं साहित्य, विधि, स्वास्थ्य एवं नर्सिंग, इतिहास एवं संस्कृति, शिक्षा, समाज एवं लोक नीति, तथा विज्ञान एवं पर्यावरण: सभी सात खंडों में हिंदी शोध-पत्र आमंत्रित हैं। विशेष रूप से देखें: <a href="/sections/hindi-language-and-literature">हिंदी भाषा एवं साहित्य खंड</a>।</p>
+
+          <h2>शोध-पत्र भेजने के चार चरण</h2>
+          <ol>
+            <li><strong>तीन फ़ाइलें तैयार करें:</strong> लेखक के नाम के बिना शोध-पत्र, शीर्षक-पृष्ठ (लेखकों के नाम, पद, संस्थान, ईमेल), और हस्ताक्षरित लेखक-घोषणा।</li>
+            <li><strong>शोध-पत्र जाँचें:</strong> स्पष्ट शोध-प्रश्न, 150 से 250 शब्दों का सारांश, एक ही संदर्भ-शैली, और यूनिकोड देवनागरी (जैसे मंगल या कोकिला फ़ॉन्ट)।</li>
+            <li><strong><a href={submitUrl} {...external}>ऑनलाइन फ़ॉर्म</a> से जमा करें</strong> और अपना खंड चुनें।</li>
+            <li><strong>ईमेल देखें:</strong> दो कार्यदिवसों में पांडुलिपि संख्या के साथ पावती मिलेगी।</li>
+          </ol>
+
+          <h2>प्रकाशन शुल्क (केवल स्वीकृति के बाद)</h2>
+          <table>
+            <thead><tr><th>श्रेणी</th><th>शुल्क</th></tr></thead>
+            <tbody>
+              <tr><td>एकल लेखक</td><td>₹1,500</td></tr>
+              <tr><td>दो या तीन लेखक</td><td>₹2,000</td></tr>
+              <tr><td>चार या अधिक लेखक</td><td>₹2,000 + प्रत्येक अतिरिक्त लेखक ₹500</td></tr>
+              <tr><td>विज्ञान, प्रौद्योगिकी और स्वास्थ्य विज्ञान</td><td>₹5,000</td></tr>
+            </tbody>
+          </table>
+          <p>जमा करते समय, समीक्षा के दौरान या अस्वीकृति पर कोई शुल्क नहीं। <a href="/processing-charges">पूरी जानकारी</a>।</p>
+
+          <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+
+          {hindiPosts.length > 0 && (
+            <>
+              <h2>हिंदी में उपयोगी लेख</h2>
+              <ul>
+                {hindiPosts.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}
+              </ul>
+            </>
+          )}
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>शोध-पत्र भेजें</h2>
+        <p style="font-size:0.92rem">{deadlineHi ? `अंतिम तिथि: ${deadlineHi}। ` : ''}शुल्क केवल स्वीकृति के बाद।</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>ऑनलाइन जमा करें</a>
+        <h2 style="margin-top:1.4rem">More for authors</h2>
+        <ul>
+          <li><a href="/for-authors">Guide for authors (English)</a></li>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/blog/publishing-research-in-hindi-for-global-readers">Publishing research in Hindi</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

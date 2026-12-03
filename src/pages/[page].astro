@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { getCollection, render } from 'astro:content';
-import { site, mail, byOrder } from '../lib/site';
+import { site, mail, byOrder, submitUrl, submitIsExternal } from '../lib/site';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -17,12 +17,16 @@ const related = (await getCollection('pages'))
   .sort(byOrder);
 ---
 
-<Base title={page.data.title} description={page.data.summary}>
+<Base title={page.data.title} seoTitle={page.data.seoTitle} description={page.data.summary}>
   <PageHead
     eyebrow={page.data.navGroup === 'For Authors' ? 'For authors' : 'Journal policy'}
     title={page.data.title}
     lede={page.data.summary}
-    crumbs={[{ label: page.data.title }]}
+    crumbs={[
+      ...(page.data.navGroup === 'For Authors' ? [{ label: 'For Authors', href: '/for-authors' }] : []),
+      ...(page.data.navGroup === 'About' && page.id !== 'about' ? [{ label: 'About', href: '/about' }] : []),
+      { label: page.data.title },
+    ]}
   />
 
   <section class="band">
@@ -40,6 +44,14 @@ const related = (await getCollection('pages'))
       </div>
 
       <aside class="sidebar">
+        {page.data.navGroup === 'For Authors' && (
+          <>
+            <h2>Ready to submit?</h2>
+            <p style="font-size:0.92rem">{site.callForPapersDeadline ? `Last date of submission: ${site.callForPapersDeadline}. ` : ''}Processing charges only after acceptance.</p>
+            <a class="btn btn-primary btn-block" href={submitUrl} {...(submitIsExternal ? { target: '_blank', rel: 'noopener' } : {})}>Submit Online</a>
+            <p style="font-size:0.9rem;margin:0.6rem 0 1.4rem;text-align:center"><a href="/for-authors">Guide for authors</a></p>
+          </>
+        )}
         <h2>Editorial office</h2>
         <dl>
           <dt>Address</dt>

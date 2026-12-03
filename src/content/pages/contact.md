@@ -3,6 +3,7 @@ slug: contact
 title: Contact
 navLabel: Contact
 navGroup: Standalone
+seoTitle: "Contact the Editorial Office"
 summary: Editorial office address, who to write to for manuscripts, reviews, complaints and permissions, and how quickly the journal replies.
 updated: 5 August 2026
 order: 10

@@ -165,7 +165,7 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
             )}
             <p>All seven research sections, in English and Hindi. Double anonymous peer review.</p>
             <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
-            <p style="margin-top:0.6rem;text-align:center"><a href="/submission-guidelines">Submission guidelines</a></p>
+            <p style="margin-top:0.6rem;text-align:center"><a href="/call-for-papers">Call for papers</a> · <a href="/for-authors">Guide for authors</a></p>
           </div>
         </div>
 
@@ -246,6 +246,8 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
           <h2 class="box-title">For Authors</h2>
           <ul class="menu-list">
             <li><a href={submitUrl} {...external}>Submit Online</a></li>
+            <li><a href="/for-authors">Guide for Authors</a></li>
+            <li><a href="/call-for-papers">Call for Papers</a></li>
             {authorPages.map((p) => <li><a href={`/${p.id}`}>{p.data.navLabel}</a></li>)}
           </ul>
         </nav>

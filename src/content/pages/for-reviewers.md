@@ -3,6 +3,7 @@ slug: for-reviewers
 title: For Reviewers
 navLabel: For Reviewers
 navGroup: For Authors
+seoTitle: "Become a Reviewer: Join Our Reviewer Panel"
 summary: Who can review for the journal, what a review involves, the criteria applied, the time it takes, and how to join the reviewer panel.
 updated: 5 August 2026
 order: 80

@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { site, issnLine, byOrder, submitUrl, submitIsExternal, fullJournalName } from '../lib/site';
+
+const sections = (await getCollection('sections')).sort(byOrder);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const deadline = site.callForPapersDeadline;
+const origin = Astro.site ?? new URL('https://internationalresearchinsights.com');
+
+const faqs = [
+  { q: 'What is the last date of submission?', a: deadline ? `The last date of submission for the current call is ${deadline}.` : 'Submissions are currently open.' },
+  { q: 'Is there a submission fee?', a: 'No. A processing charge applies only if a paper is accepted, from ₹1,500 for a single author. Nothing is charged at submission or if a paper is not accepted.' },
+  { q: 'In which languages can I submit?', a: 'English or Hindi, in every research section.' },
+  { q: 'How will my paper be reviewed?', a: 'After editorial screening within seven working days, papers go to double anonymous peer review by two reviewers.' },
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: `Call for Papers${deadline ? `: last date ${deadline}` : ''}`,
+      url: new URL('/call-for-papers', origin).toString(),
+      about: { '@id': `${new URL('/', origin).toString()}#journal` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+
+<Base
+  title="Call for Papers"
+  seoTitle={deadline ? `Call for Papers: Last Date ${deadline}` : 'Call for Papers: Submit Your Research'}
+  description={`Submit your research paper to a peer-reviewed, open access journal (${issnLine()}). Seven sections, English or Hindi. Fee only after acceptance.`}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <PageHead
+    eyebrow="Submissions open"
+    title="Call for Papers"
+    lede={`${fullJournalName} (${issnLine()}) invites original research papers in English and Hindi.${deadline ? ` Last date of submission: ${deadline}.` : ''}`}
+    crumbs={[{ label: 'For Authors', href: '/for-authors' }, { label: 'Call for Papers' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div>
+        <div class="prose" style="max-width:none">
+          <div class="post-cta" style="margin-top:0">
+            <h2>Submit your paper</h2>
+            <p>{deadline ? `Last date of submission: ${deadline}. ` : ''}Double anonymous peer review. Processing charges only after acceptance.</p>
+            <div class="btn-row" style="margin-top:0.6rem">
+              <a class="btn btn-primary" href={submitUrl} {...external}>Submit Online</a>
+              <a class="btn btn-outline" href="/submission-guidelines">Submission guidelines</a>
+            </div>
+          </div>
+
+          <h2>Research sections and topics</h2>
+          {sections.map((s) => (
+            <>
+              <h3><a href={`/sections/${s.id}`}>{s.data.title}</a></h3>
+              <p>{s.data.summary}</p>
+            </>
+          ))}
+          <p>Interdisciplinary work that crosses these sections is welcome.</p>
+
+          <h2>Article types</h2>
+          <p>Research articles (4,000 to 8,000 words), review articles (5,000 to 9,000), case comments (2,500 to 5,000), short communications (1,500 to 3,000) and book reviews (1,000 to 2,000), in English or Hindi.</p>
+
+          <h2>What happens after you submit</h2>
+          <ul>
+            <li>Acknowledgement with a manuscript number within two working days.</li>
+            <li>A written outcome of editorial screening within seven working days.</li>
+            <li>Double anonymous review by two reviewers, with reports shared with the decision.</li>
+            <li>Copy editing, proof approval by the author and online publication with volume, issue and page numbers.</li>
+          </ul>
+
+          <h2>Processing charges</h2>
+          <table>
+            <thead><tr><th>Category</th><th>Authors from India</th><th>Outside India</th></tr></thead>
+            <tbody>
+              <tr><td>Single author</td><td>₹1,500</td><td>USD 100</td></tr>
+              <tr><td>Two or three authors</td><td>₹2,000</td><td>USD 100</td></tr>
+              <tr><td>Four or more authors</td><td>₹2,000 + ₹500 per extra author</td><td>USD 100</td></tr>
+              <tr><td>Science, technology and health sciences</td><td>₹5,000</td><td>USD 150</td></tr>
+            </tbody>
+          </table>
+          <p>Payable only after acceptance. Nothing at submission or if a paper is not accepted. <a href="/processing-charges">Full details</a>.</p>
+
+          <h2>Questions</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+          <p>Writing in Hindi? <a href="/hindi-shodh-patra-prakashan">हिंदी में शोध-पत्र प्रकाशित करें</a>. New to publishing? Read our <a href="/for-authors">guide for authors</a>.</p>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>Key facts</h2>
+        <dl>
+          {deadline && (<><dt>Last date</dt><dd>{deadline}</dd></>)}
+          <dt>ISSN</dt><dd>{site.issnOnline} (Online)</dd>
+          <dt>Review</dt><dd>{site.reviewModel}</dd>
+          <dt>Languages</dt><dd>{site.languages}</dd>
+          <dt>Licence</dt><dd>{site.licence}</dd>
+        </dl>
+        <a class="btn btn-primary btn-block" style="margin-top:1rem" href={submitUrl} {...external}>Submit Online</a>
+      </aside>
+    </div>
+  </section>
+</Base>
