@@ -3,6 +3,18 @@ slug: science-technology-and-environment
 title: Science, Technology and Environment
 summary: Applied science, environmental studies, agriculture and water, technology and society, and the ethics and governance of new technologies, written to be intelligible across disciplines.
 editorNote: Write the abstract so that a specialist in another section can understand what you did and why it matters.
+seoKeyword: Environmental Science Research Paper
+topics:
+  - "Climate change: impacts, adaptation and mitigation in India"
+  - "Air and water pollution: measurement and policy"
+  - "Groundwater, rivers and water management"
+  - "Forests, biodiversity and wildlife conservation"
+  - "Renewable energy: solar, wind and green hydrogen"
+  - "Waste management and the circular economy"
+  - "Agriculture, soil health and sustainable farming"
+  - "Disaster risk, heatwaves and floods"
+  - "Science communication and public understanding of science"
+  - "Technology, data and society"
 order: 70
 ---
 

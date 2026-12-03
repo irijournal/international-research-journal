@@ -394,3 +394,24 @@ textarea { min-height: 8rem; resize: vertical; }
   .hdr-top, .hdr-title, .notice, .footer, .sidebar, .home-left, .home-right { display: none; }
   body { color: #000; background: #fff; }
 }
+
+/* Mid-article call to action and WhatsApp button */
+.mid-cta { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--action); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.95rem 1.1rem; margin: 1.6rem 0; }
+.mid-cta p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.mid-cta .btn-row { margin: 0; }
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: inline-flex; align-items: center; gap: 0.4rem; background: #1f7a4d; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 0.6rem 0.9rem; border-radius: 999px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+.wa-float:hover { background: #17633e; color: #fff; }
+@media print { .wa-float, .mid-cta { display: none; } }
+
+/* Downloads and checklist */
+.downloads { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+.downloads li { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 0.95rem; background: var(--paper); display: grid; gap: 0.15rem; }
+.downloads .dl-meta { font-size: 0.82rem; color: var(--muted); }
+.downloads .dl-note { font-size: 0.9rem; }
+.checklist { list-style: none; padding: 0; }
+.checklist li { margin: 0.35rem 0; }
+.checklist label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; }
+.checklist input { margin-top: 0.3rem; width: 1.05rem; height: 1.05rem; flex: none; accent-color: var(--brand); }
+.topics ul { columns: 2; column-gap: 2rem; }
+@media (max-width: 700px) { .topics ul { columns: 1; } }
+.prose .downloads, .prose .checklist { padding-left: 0; }

@@ -3,6 +3,18 @@ slug: society-economy-and-public-policy
 title: Society, Economy and Public Policy
 summary: Sociology, economics, governance and public administration, development studies, and evaluations of how policies work once implemented.
 editorNote: Manuscripts that compare what a scheme promises with what its beneficiaries receive are especially welcome.
+seoKeyword: Social Science Research Paper
+topics:
+  - "Poverty, inequality and welfare schemes"
+  - "Employment, labour markets and migration"
+  - "Women's empowerment, self-help groups and gender budgeting"
+  - "Panchayati Raj, local governance and federalism"
+  - "Agriculture, farmers' income and rural development"
+  - "Financial inclusion, MUDRA and microfinance"
+  - "Urbanisation, housing and smart cities"
+  - "Public health policy and social protection"
+  - "Tribal communities, land and displacement"
+  - "Elections, public opinion and political participation"
 order: 60
 ---
 

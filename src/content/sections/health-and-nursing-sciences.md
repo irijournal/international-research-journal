@@ -3,6 +3,18 @@ slug: health-and-nursing-sciences
 title: Health and Nursing Sciences
 summary: Nursing practice and education, public health, hospital administration, community health, health policy and the delivery of care, with emphasis on studies conducted in real clinical and community settings.
 editorNote: Every manuscript involving patients, records or participants must name its ethics approval and reference number at submission.
+seoKeyword: Nursing Research Paper
+topics:
+  - "Patient safety, handover communication and medication errors"
+  - "Infection prevention and control in hospitals"
+  - "Maternal and newborn health, anaemia and nutrition"
+  - "Non-communicable diseases: diabetes, hypertension and obesity"
+  - "Mental health, stress and burnout among nurses and students"
+  - "Community health, ASHA workers and primary care"
+  - "Nursing education: simulation, clinical teaching and competence"
+  - "Knowledge, attitude and practice (KAP) studies"
+  - "Telemedicine and digital health"
+  - "Elderly care, palliative care and rehabilitation"
 order: 20
 ---
 

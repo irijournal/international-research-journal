@@ -9,6 +9,7 @@ type OptionalSettings = {
   googleSiteVerification?: string;
   callForPapersDeadline?: string;
   bingSiteVerification?: string;
+  whatsappNumber?: string;
 };
 
 export const site: typeof settings & OptionalSettings = settings;
@@ -45,4 +46,10 @@ export function snippet(text: string, max = 158): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   return clean.slice(0, clean.lastIndexOf(' ', max - 1)).replace(/[,;:.]$/, '') + '…';
+}
+
+/** WhatsApp click-to-chat link, or '' when no number is set in settings. */
+export function whatsappLink(text = 'Hello, I would like to submit a research paper to International Research Insights.'): string {
+  const digits = (site.whatsappNumber ?? '').replace(/\D/g, '');
+  return digits.length >= 10 ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : '';
 }

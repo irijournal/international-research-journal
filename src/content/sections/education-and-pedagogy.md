@@ -3,6 +3,18 @@ slug: education-and-pedagogy
 title: Education and Pedagogy
 summary: Teaching and learning, curriculum and assessment, teacher education, higher education policy, educational technology and equity of access, with a preference for classroom evidence.
 editorNote: Classroom based studies with a described intervention and a measured outcome are the strongest submissions this section receives.
+seoKeyword: Education Research Paper
+topics:
+  - "Implementation of NEP 2020 in schools and colleges"
+  - "Foundational literacy and numeracy and early childhood education"
+  - "Teacher education: B.Ed., D.El.Ed. and ITEP"
+  - "Assessment, rubrics and competency-based learning"
+  - "Digital learning and AI tools in classrooms"
+  - "Inclusive education and children with disabilities"
+  - "Mother tongue and multilingual education"
+  - "Action research by school teachers"
+  - "Higher education: quality, employability and student well-being"
+  - "Value education, life skills and vocational education"
 order: 50
 ---
 

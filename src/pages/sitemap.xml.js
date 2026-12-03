@@ -32,6 +32,8 @@ export async function GET({ site }) {
     '/editorial-board',
     '/for-authors',
     '/call-for-papers',
+    '/manuscript-template',
+    '/publish-research-paper-for-students',
     '/hindi-shodh-patra-prakashan',
     ...pages.map((p) => `/${p.id}`),
     ...articles.map((a) => `/articles/${a.id}`),

@@ -95,9 +95,49 @@ const ld = {
           <a href={category.section ? `/sections/${category.section}` : '/for-authors'}>{post.data.lang === 'hi' ? 'अपना शोध-पत्र प्रकाशित करें' : 'Publish it with us'}</a>
           {post.data.lang === 'hi' ? ' · शुल्क केवल स्वीकृति के बाद।' : ' · peer reviewed, fee only after acceptance.'}
         </p>
-        <div class="prose" lang={post.data.lang}>
+        <div class="prose" lang={post.data.lang} data-post-body>
           <Content />
         </div>
+
+        <aside class="mid-cta" data-mid-cta hidden lang={post.data.lang}>
+          {post.data.lang === 'hi' ? (
+            <>
+              <p><strong>शोध-पत्र लिख रहे हैं?</strong> {fullJournalName} हिंदी और अंग्रेज़ी में सहकर्मी-समीक्षित शोध प्रकाशित करती है। शुल्क केवल स्वीकृति के बाद।</p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="/hindi-shodh-patra-prakashan">शोध-पत्र भेजें</a>
+                <a class="btn btn-outline" href="/manuscript-template">Word प्रारूप डाउनलोड करें</a>
+              </div>
+            </>
+          ) : category.section ? (
+            <>
+              <p><strong>Researching {category.name.toLowerCase().replace(/\bhindi\b/, 'Hindi')}?</strong> The journal invites papers in this field, in English or Hindi.{site.callForPapersDeadline ? ` Last date of submission: ${site.callForPapersDeadline}.` : ''}</p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href={`/sections/${category.section}`}>See topics and submit</a>
+                <a class="btn btn-outline" href="/manuscript-template">Word template</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <p><strong>Writing a research paper?</strong> Use our free Word template, then submit to a peer-reviewed journal (ISSN {site.issnOnline}). Fee only after acceptance.</p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="/manuscript-template">Download the template</a>
+                <a class="btn btn-outline" href={submitUrl} {...external}>Submit online</a>
+              </div>
+            </>
+          )}
+        </aside>
+        <script>
+          const body = document.querySelector('[data-post-body]');
+          const cta = document.querySelector('[data-mid-cta]');
+          if (body && cta) {
+            const heads = body.querySelectorAll(':scope > h2');
+            const anchor = heads[Math.min(2, Math.floor(heads.length / 2))];
+            if (heads.length >= 3 && anchor) {
+              anchor.before(cta);
+              cta.hidden = false;
+            }
+          }
+        </script>
 
         {post.data.tags.length > 0 && (
           <p class="tags">{post.data.tags.map((tag) => <span class="badge">{tag}</span>)}</p>
@@ -123,8 +163,9 @@ const ld = {
           </p>
           <div class="btn-row" style="margin-top:0.6rem">
             <a class="btn btn-primary" href={submitUrl} {...external}>Submit Online</a>
-            <a class="btn btn-outline" href="/submission-guidelines">Submission guidelines</a>
+            <a class="btn btn-outline" href="/manuscript-template">Word template</a>
           </div>
+          <p style="margin-top:0.6rem;font-size:0.88rem">Fee only after acceptance. <a href="/for-authors">Guide for authors</a> · <a href="/publish-research-paper-for-students">For students and scholars</a></p>
         </div>
 
         {related.length > 0 && (
@@ -157,7 +198,11 @@ const ld = {
       </article>
 
       <aside class="sidebar">
-        <h2>Explore the blog</h2>
+        <h2>Publish your research</h2>
+        <p style="font-size:0.92rem">{site.callForPapersDeadline ? `Last date: ${site.callForPapersDeadline}. ` : ''}Peer reviewed, fee only after acceptance.</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <a class="btn btn-outline btn-block" style="margin-top:0.5rem" href="/manuscript-template">Word template</a>
+        <h2 style="margin-top:1.4rem">Explore the blog</h2>
         <ul>
           <li><a href="/blog">All explainers</a></li>
           {CATEGORIES.map((c) => <li><a href={`/blog/category/${c.slug}`}>{c.name}</a></li>)}

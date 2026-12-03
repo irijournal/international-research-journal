@@ -3,6 +3,18 @@ slug: hindi-language-and-literature
 title: Hindi Language and Literature
 summary: Hindi and Indian language literary criticism, linguistics, translation studies, folk and oral traditions, and the teaching of Hindi, with manuscripts accepted and published in Hindi.
 editorNote: Manuscripts in this section may be written entirely in Hindi. An English title, abstract and keywords are added at the editing stage.
+seoKeyword: Hindi Research Paper
+topics:
+  - "भक्तिकाल, रीतिकाल और आधुनिक हिंदी कविता: नए पाठ और पुनर्मूल्यांकन"
+  - "प्रेमचंद, नई कहानी और समकालीन कथा-साहित्य"
+  - "स्त्री, दलित और आदिवासी विमर्श"
+  - "हिंदी नाटक, रंगमंच और सिनेमा"
+  - "हिंदी पत्रकारिता और नया मीडिया"
+  - "अनुवाद अध्ययन: हिंदी और अन्य भारतीय भाषाएँ"
+  - "हिंदी भाषा-शिक्षण, व्याकरण और भाषा-प्रौद्योगिकी"
+  - "प्रवासी हिंदी साहित्य"
+  - "लोक-साहित्य, लोक-गीत और मौखिक परंपराएँ"
+  - "तुलनात्मक साहित्य और आलोचना-सिद्धांत"
 order: 30
 ---
 

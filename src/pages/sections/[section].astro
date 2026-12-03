@@ -22,13 +22,47 @@ const { Content } = await render(section);
 const explainers = (await publishedPosts()).filter((p) => p.data.category === section.data.title).slice(0, 6);
 const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
 const blogSlug = section.id;
+
+const year = site.callForPapersDeadline?.match(/\d{4}/)?.[0] ?? '';
+const kw = section.data.seoKeyword;
+const isSci = ['health-and-nursing-sciences', 'science-technology-and-environment'].includes(section.id);
+const kwLower = kw ? kw.toLowerCase().replace(/\bhindi\b/, 'Hindi') : '';
+const titleOptions = kw
+  ? [`${kw} Publication: Call for Papers ${year}`.trim(), `${kw}: Call for Papers ${year}`.trim()]
+  : [`${section.data.title}: Call for Papers`];
+const seoTitle = titleOptions.find((t) => t.length <= 60) ?? titleOptions[titleOptions.length - 1];
+const descOptions = [
+  `Publish your ${kwLower || 'research'} in a peer-reviewed, open access journal (ISSN ${site.issnOnline}). English or Hindi, first reply in 7 working days, fee after acceptance.`,
+  `Publish your ${kwLower || 'research'} in a peer-reviewed, open access journal (ISSN ${site.issnOnline}). English or Hindi; fee only after acceptance.`,
+  `Publish research in ${section.data.title}: double anonymous peer review, English or Hindi, fee only after acceptance.`,
+];
+const description = descOptions.find((d) => d.length <= 160) ?? descOptions[descOptions.length - 1];
+const fee = isSci
+  ? 'Papers in this section fall under science, technology and health sciences: ₹5,000 for authors from India and USD 150 for authors outside India, payable only after acceptance.'
+  : '₹1,500 for a single author, ₹2,000 for two or three authors and ₹500 for each author beyond three (USD 100 outside India), payable only after acceptance.';
+const faqs = [
+  { q: `Who can submit a paper to ${section.data.title}?`, a: 'Research scholars, postgraduate students, teachers, faculty members and practitioners can submit. Every manuscript is judged on originality, method and clarity, not on the author\'s designation.' },
+  { q: 'Can I submit in Hindi?', a: 'Yes. Manuscripts are accepted in English or Hindi. Hindi papers are reviewed by Hindi-speaking referees and published with an English title, abstract and keywords.' },
+  { q: 'What is the processing charge?', a: `There is no charge at submission, during review or if a paper is not accepted. ${fee}` },
+  { q: 'How long does review take?', a: 'You receive an acknowledgement within two working days and a written screening outcome within seven working days. Papers sent for review go to two reviewers; the target time to a first decision is about five weeks.' },
+  { q: 'What can I submit?', a: 'Research articles (4,000 to 8,000 words), review articles (5,000 to 9,000), case comments (2,500 to 5,000), short communications (1,500 to 3,000) and book reviews (1,000 to 2,000).' },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const hindiTopics = section.id === 'hindi-language-and-literature';
 ---
 
 <Base
   title={section.data.title}
-  seoTitle={`${section.data.title}: Call for Papers`}
-  description={`Publish research in ${section.data.title}: double anonymous peer review, English or Hindi, first reply in 7 working days, fee only after acceptance.`}
+  seoTitle={seoTitle}
+  description={description}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
   <PageHead
     eyebrow="Research section"
     title={section.data.title}
@@ -47,8 +81,28 @@ const blogSlug = section.id;
             <a class="btn btn-outline" href="/for-authors">Guide for authors</a>
           </div>
         </div>
+        {section.data.topics.length > 0 && (
+          <div class="prose topics">
+            <h2>Topics we invite</h2>
+            <p>Papers on any subject within the scope below are welcome. The editors would particularly like to receive work on:</p>
+            <ul lang={hindiTopics ? 'hi' : undefined}>
+              {section.data.topics.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        )}
         <div class="prose">
           <Content />
+        </div>
+
+        <div class="prose">
+          <h2>Questions about submitting</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+          <p>Before you submit, download the <a href="/manuscript-template">Word manuscript template</a> and read the <a href="/submission-guidelines">submission guidelines</a>.</p>
         </div>
 
         <h2 style="margin-top:2.5rem">Published in this section</h2>
@@ -89,10 +143,13 @@ const blogSlug = section.id;
 
       <aside class="sidebar">
         <h2>Submit your paper</h2>
+        <p style="font-size:0.92rem">{site.callForPapersDeadline ? `Last date: ${site.callForPapersDeadline}. ` : ''}Fee only after acceptance.</p>
         <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <a class="btn btn-outline btn-block" style="margin-top:0.5rem" href="/manuscript-template">Download Word template</a>
         <h2 style="margin-top:1.4rem">Writing for this section</h2>
         <ul>
           <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/for-authors">Guide for authors</a></li>
           <li><a href="/submission-guidelines">Submission guidelines</a></li>
           <li><a href="/peer-review-policy">How review works</a></li>
           <li><a href="/publication-ethics">Publication ethics</a></li>

@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import fs from 'node:fs';
+import { site, submitUrl, submitIsExternal } from '../lib/site';
+
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const deadline = site.callForPapersDeadline;
+const size = (f: string) => {
+  try {
+    return `${Math.round(fs.statSync(`public/downloads/${f}`).size / 1024)} KB`;
+  } catch {
+    return '';
+  }
+};
+
+const downloads = [
+  { file: 'iri-manuscript-template.docx', name: 'Manuscript template (English)', note: 'Anonymous manuscript: headings, abstract, table and reference examples.' },
+  { file: 'iri-hindi-manuscript-template.docx', name: 'शोध-पत्र प्रारूप (हिंदी)', note: 'Hindi manuscript in Unicode Mangal 14 point, with English abstract section.', lang: 'hi' },
+  { file: 'iri-title-page-template.docx', name: 'Title page template', note: 'Author names, affiliations, ORCID, funding, conflicts and acknowledgements.' },
+  { file: 'iri-author-declaration.docx', name: 'Author declaration and licence form', note: 'Covering letter and declaration, to complete and sign.' },
+];
+
+const checklist = [
+  'The paper is original and is not under review at another journal.',
+  'The manuscript file has no author names, institutions or acknowledgements.',
+  'The title is specific and under 20 words.',
+  'The abstract states the question, method, findings and conclusion in 150 to 250 words.',
+  'There are 4 to 6 keywords.',
+  'Headings are numbered, at most two levels.',
+  'Every in-text citation appears in the reference list, and the other way round, in one style.',
+  'Tables are editable Word tables with captions above; figures have captions below.',
+  'Ethics approval is named where people, patients or records were studied.',
+  'The title page and signed declaration are ready as separate files.',
+];
+
+const faqs = [
+  { q: 'What is the format of a research paper?', a: 'Most research papers follow the IMRaD structure: Introduction, Method, Results and Discussion, preceded by a title, abstract and keywords and followed by a conclusion and references. Legal and literary papers may use a structure suited to the argument, but still open with a clear question and end with a conclusion.' },
+  { q: 'Which font, size and spacing should I use?', a: 'A4 page, 2.54 cm margins, Times New Roman 12 point, 1.5 line spacing, with line numbers and page numbers. Hindi manuscripts use Unicode Devanagari (Mangal or Kokila) at 14 point.' },
+  { q: 'Should I write my name in the manuscript?', a: 'No. The journal uses double anonymous peer review, so names, institutions and acknowledgements go only on the separate title page.' },
+  { q: 'Is the template compulsory?', a: 'No, but it already follows the journal\'s formatting rules, so using it avoids the most common reasons for returning a manuscript before review.' },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Manuscript Template"
+  seoTitle="Research Paper Format and Word Template (Download)"
+  description="Download the research paper Word template: A4, Times New Roman 12, 1.5 spacing, IMRaD headings and reference examples. English and Hindi, plus title page."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <PageHead
+    eyebrow="For authors"
+    title="Research paper format and Word template"
+    lede="Download ready-to-use Word files that follow the journal's format, check your paper against the list below, and submit online."
+    crumbs={[{ label: 'For Authors', href: '/for-authors' }, { label: 'Manuscript Template' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div>
+        <div class="prose" style="max-width:none">
+          <h2 style="margin-top:0">Download the templates</h2>
+          <ul class="downloads">
+            {downloads.map((d) => (
+              <li>
+                <a href={`/downloads/${d.file}`} download lang={d.lang}><strong>{d.name}</strong></a>
+                <span class="dl-meta">Word (.docx){size(d.file) ? ` · ${size(d.file)}` : ''}</span>
+                <span class="dl-note">{d.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p>You will upload three files: the anonymous manuscript, the title page and the signed declaration. The <a href="/submission-guidelines">submission guidelines</a> explain each one.</p>
+
+          <h2>Format at a glance</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Page and margins</th><td>A4, 2.54 cm on all sides</td></tr>
+              <tr><th scope="row">Font</th><td>Times New Roman 12 point (Hindi: Mangal or Kokila, 14 point, Unicode)</td></tr>
+              <tr><th scope="row">Spacing</th><td>1.5 lines, left aligned, continuous line numbers and page numbers</td></tr>
+              <tr><th scope="row">Title</th><td>Specific, under 20 words</td></tr>
+              <tr><th scope="row">Abstract</th><td>150 to 250 words; 4 to 6 keywords</td></tr>
+              <tr><th scope="row">Headings</th><td>Numbered, at most two levels (1., 1.1)</td></tr>
+              <tr><th scope="row">Tables and figures</th><td>Editable tables, caption above; figure captions below; images at 300 dpi</td></tr>
+              <tr><th scope="row">References</th><td>APA 7th, Bluebook 20th or ILI (law), or MLA 9th (literature), used consistently</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Structure by type of paper</h2>
+          <table>
+            <thead><tr><th>Paper</th><th>Recommended sections</th></tr></thead>
+            <tbody>
+              <tr><td>Empirical (health, education, social science, science)</td><td>Introduction, review of literature, method, findings, discussion, limitations, conclusion, references (<a href="/blog/imrad-research-paper-format">IMRaD</a>)</td></tr>
+              <tr><td>Legal and doctrinal</td><td>Introduction and issue, framework of law, analysis, comparative or critical discussion, conclusion, references</td></tr>
+              <tr><td>Literary, historical, philosophical</td><td>Introduction and question, sources and approach, argument in themed sections, conclusion, references</td></tr>
+              <tr><td>Review article</td><td>Introduction, search method, themes in the literature, gaps, conclusion (<a href="/blog/how-to-write-a-review-article">guide</a>)</td></tr>
+              <tr><td>Case comment</td><td>Facts in brief, issues, decision, analysis, significance (<a href="/blog/how-to-write-a-case-comment">guide</a>)</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="checklist">Ten-point check before you submit</h2>
+          <p>Tick each point as you check your paper.</p>
+          <ul class="checklist" data-checklist>
+            {checklist.map((c, i) => (
+              <li><label><input type="checkbox" data-check={i} /> <span>{c}</span></label></li>
+            ))}
+          </ul>
+          <div class="post-cta checklist-done" data-checklist-done hidden>
+            <h2>Your paper is ready</h2>
+            <p>{deadline ? `Last date of submission: ${deadline}. ` : ''}Processing charges only after acceptance.</p>
+            <a class="btn btn-primary" href={submitUrl} {...external}>Submit online now</a>
+          </div>
+
+          <h2>Questions</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+          <p>Writing guides: <a href="/blog/how-to-write-a-research-abstract">abstract</a>, <a href="/blog/how-to-write-a-research-paper-introduction">introduction</a>, <a href="/blog/how-to-write-a-literature-review">literature review</a>, <a href="/blog/how-to-write-a-methodology-section">methodology</a>, <a href="/blog/how-to-write-the-discussion-section">discussion</a> and <a href="/blog/apa-7th-edition-referencing-guide">APA referencing</a>.</p>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>Submit your paper</h2>
+        <p style="font-size:0.92rem">{deadline ? `Last date: ${deadline}. ` : ''}Fee only after acceptance.</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <h2 style="margin-top:1.4rem">For authors</h2>
+        <ul>
+          <li><a href="/for-authors">Guide for authors</a></li>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/submission-guidelines">Submission guidelines</a></li>
+          <li><a href="/author-declaration">Author declaration</a></li>
+          <li><a href="/publish-research-paper-for-students">For students and scholars</a></li>
+          <li><a href="/hindi-shodh-patra-prakashan">हिंदी में प्रकाशन</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const list = document.querySelector('[data-checklist]');
+    const done = document.querySelector('[data-checklist-done]');
+    if (list && done) {
+      const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
+      const update = () => { done.hidden = !boxes.every((b) => (b as HTMLInputElement).checked); };
+      boxes.forEach((b) => b.addEventListener('change', update));
+    }
+  </script>
+</Base>

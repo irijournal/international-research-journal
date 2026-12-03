@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { site, issnLine, byOrder, submitUrl, submitIsExternal } from '../lib/site';
+
+const sections = (await getCollection('sections')).sort(byOrder);
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const deadline = site.callForPapersDeadline;
+
+const faqs = [
+  { q: 'Can students publish a research paper?', a: 'Yes. Postgraduate students, research scholars and undergraduate students working with a supervisor can submit. Every paper goes through the same double anonymous peer review, and is judged on its originality, method and clarity, not on the author\'s degree or designation.' },
+  { q: 'Is publication guaranteed if I pay?', a: 'No. Acceptance depends only on peer review. Nothing is charged at submission, and the processing charge is requested only after a paper has been accepted. A journal that promises acceptance for a fee should be avoided.' },
+  { q: 'Can I publish a chapter of my dissertation or thesis?', a: 'Yes, if it has not been published in a journal before. It must be rewritten as a self-contained article with its own question, method and conclusion. A thesis deposited in a university repository does not prevent consideration, as long as you disclose it in the author declaration.' },
+  { q: 'Should my supervisor be a co-author?', a: 'Only if the supervisor made a substantial contribution to the design, analysis or writing of this paper and approves the final version. Authorship is decided by contribution, not by position.' },
+  { q: 'Will I receive a certificate?', a: 'Yes. Every author of a published paper receives an e-certificate of publication, and the article gets a permanent web address with volume, issue and page numbers.' },
+  { q: 'How much does it cost?', a: 'Nothing at submission or if a paper is not accepted. After acceptance: ₹1,500 for a single author, ₹2,000 for two or three authors, ₹500 for each author beyond three, and ₹5,000 for papers in science, technology and the health sciences (USD 100 and USD 150 outside India).' },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Publish a Research Paper as a Student or Scholar"
+  seoTitle="Research Paper Publication for Students and Scholars"
+  description={`Students and research scholars can publish in a peer-reviewed journal (ISSN ${site.issnOnline}). What to submit, how review works, and fees only after acceptance.`}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <PageHead
+    eyebrow="For authors"
+    title="Publish your research paper as a student or research scholar"
+    lede="Your dissertation, project or seminar paper can become a published article. Here is what to submit, how review works and how to prepare it."
+    crumbs={[{ label: 'For Authors', href: '/for-authors' }, { label: 'Students and Scholars' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div>
+        <div class="prose" style="max-width:none">
+          <div class="post-cta" style="margin-top:0">
+            <h2>Submit your first paper</h2>
+            <p>{deadline ? `Last date of submission: ${deadline}. ` : ''}Peer reviewed, {issnLine()}, English or Hindi. Fee only after acceptance.</p>
+            <div class="btn-row" style="margin-top:0.6rem">
+              <a class="btn btn-primary" href={submitUrl} {...external}>Submit Online</a>
+              <a class="btn btn-outline" href="/manuscript-template">Download Word template</a>
+            </div>
+          </div>
+
+          <h2>What students usually publish</h2>
+          <table>
+            <thead><tr><th>If you are studying</th><th>A good first paper</th></tr></thead>
+            <tbody>
+              <tr><td>LLB, LLM, PhD in law</td><td>A <a href="/blog/how-to-write-a-case-comment">case comment</a> on a recent judgment, or a research article from your dissertation</td></tr>
+              <tr><td>B.Sc. or M.Sc. Nursing, MPH, health sciences</td><td>A research article from your project, such as a knowledge, attitude and practice study, or a <a href="/blog/how-to-write-a-short-communication">short communication</a></td></tr>
+              <tr><td>B.Ed., M.Ed., D.El.Ed.</td><td>An <a href="/blog/action-research-for-teachers">action research</a> study, or a review of research on a classroom practice</td></tr>
+              <tr><td>MA or PhD in Hindi, history, social sciences</td><td>A research article from one chapter of your dissertation, or a <a href="/blog/how-to-write-a-book-review-for-a-journal">book review</a> of a recent book</td></tr>
+              <tr><td>M.Sc. or PhD in environmental science</td><td>A research article from field or lab data, or a <a href="/blog/how-to-write-a-review-article">review article</a> on an Indian problem</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Five steps from dissertation to article</h2>
+          <ol>
+            <li><strong>Pick one question.</strong> A dissertation answers many; an article answers one. See <a href="/blog/thesis-chapter-to-journal-article">turning a thesis chapter into a journal article</a>.</li>
+            <li><strong>Cut to length.</strong> A research article is 4,000 to 8,000 words. Shorten the literature review and keep the method and findings complete.</li>
+            <li><strong>Write a new abstract and title</strong> for the article, not the dissertation. See <a href="/blog/how-to-write-a-research-abstract">how to write an abstract</a>.</li>
+            <li><strong>Use the template.</strong> Put the text into the <a href="/manuscript-template">Word template</a>, remove your name, and prepare the title page and declaration.</li>
+            <li><strong>Submit online</strong> and choose your <a href="/sections">research section</a>. You will receive a manuscript number within two working days.</li>
+          </ol>
+
+          <h2>What you can expect from us</h2>
+          <ul>
+            <li>A written reply within seven working days, never silence.</li>
+            <li>Two reviewers and their full reports with the decision, even if the paper is not accepted, so you learn from the process.</li>
+            <li>Help with the English abstract for Hindi papers, and free language editing for accepted papers.</li>
+            <li>An e-certificate for every author, and a permanent web address for the article.</li>
+          </ul>
+
+          <h2>Choose your section</h2>
+          <ul>
+            {sections.map((s) => <li><a href={`/sections/${s.id}`}>{s.data.title}</a></li>)}
+          </ul>
+
+          <h2>Questions students ask</h2>
+          {faqs.map((f) => (
+            <>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </>
+          ))}
+          <p>Before choosing any journal, read <a href="/blog/how-to-identify-predatory-journals">how to identify predatory journals</a>. New to research writing? Start with <a href="/blog/how-to-write-a-research-paper-for-beginners">how to write a research paper for beginners</a>.</p>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h2>Submit your paper</h2>
+        <p style="font-size:0.92rem">{deadline ? `Last date: ${deadline}. ` : ''}Fee only after acceptance.</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <a class="btn btn-outline btn-block" style="margin-top:0.5rem" href="/manuscript-template">Word template</a>
+        <h2 style="margin-top:1.4rem">For authors</h2>
+        <ul>
+          <li><a href="/for-authors">Guide for authors</a></li>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/processing-charges">Processing charges</a></li>
+          <li><a href="/hindi-shodh-patra-prakashan">हिंदी में प्रकाशन</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

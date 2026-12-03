@@ -3,6 +3,18 @@ slug: history-heritage-and-culture
 title: History, Heritage and Culture
 summary: Archival and social history, regional and local history, heritage documentation, museums and archives, and material and cultural studies grounded in verifiable sources.
 editorNote: Local and regional history built on archives that have never been used before is the work this section most wants to see.
+seoKeyword: History Research Paper
+topics:
+  - "Regional and local history from archives, inscriptions and records"
+  - "The freedom movement in districts and princely states"
+  - "Social reform movements and caste in modern India"
+  - "Medieval Indian administration, economy and culture"
+  - "Women in Indian history"
+  - "Oral history, memory and Partition"
+  - "Art, architecture and heritage conservation"
+  - "Religious traditions, Bhakti and Sufi movements"
+  - "Economic history: trade, famine and agrarian change"
+  - "Museums, monuments and heritage tourism"
 order: 40
 ---
 

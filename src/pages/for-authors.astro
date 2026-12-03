@@ -63,7 +63,7 @@ const faqLd = {
 
           <h2>How to submit in four steps</h2>
           <ol>
-            <li><strong>Prepare three files:</strong> an anonymous manuscript, a title page and a signed author declaration. See the <a href="/submission-guidelines">submission guidelines</a> and the <a href="/author-declaration">author declaration</a>.</li>
+            <li><strong>Prepare three files:</strong> an anonymous manuscript, a title page and a signed author declaration. <a href="/manuscript-template">Download the Word templates</a> for all three. See the <a href="/submission-guidelines">submission guidelines</a> and the <a href="/author-declaration">author declaration</a>.</li>
             <li><strong>Check the basics:</strong> a clear research question, an abstract of 150 to 250 words, consistent referencing and the word limit for your article type.</li>
             <li><strong>Submit online</strong> through the <a href={submitUrl} {...external}>submission form</a>, choosing your section and article type.</li>
             <li><strong>Watch your email:</strong> you will receive an acknowledgement with a manuscript number within two working days.</li>
@@ -85,7 +85,7 @@ const faqLd = {
           <ul>
             {sections.map((s) => <li><a href={`/sections/${s.id}`}>{s.data.title}</a>: {s.data.summary.split('.')[0]}.</li>)}
           </ul>
-          <p>Writing in Hindi? Read <a href="/hindi-shodh-patra-prakashan">हिंदी में शोध-पत्र प्रकाशित करें</a>.</p>
+          <p>Writing in Hindi? Read <a href="/hindi-shodh-patra-prakashan">हिंदी में शोध-पत्र प्रकाशित करें</a>. A student or research scholar? See <a href="/publish-research-paper-for-students">publishing as a student</a>.</p>
 
           <h2>From submission to publication</h2>
           <ol>
@@ -120,6 +120,8 @@ const faqLd = {
         <h2 style="margin-top:1.4rem">Author pages</h2>
         <ul>
           <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/manuscript-template">Manuscript template (Word)</a></li>
+          <li><a href="/publish-research-paper-for-students">For students and scholars</a></li>
           {authorPages.map((p) => <li><a href={`/${p.id}`}>{p.data.navLabel}</a></li>)}
           <li><a href="/hindi-shodh-patra-prakashan">हिंदी में प्रकाशन</a></li>
         </ul>

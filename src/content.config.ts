@@ -26,6 +26,8 @@ const sections = defineCollection({
     title: z.string(),
     summary: z.string(),
     editorNote: z.string().optional(),
+    seoKeyword: z.string().optional(),
+    topics: z.array(z.string()).default([]),
     order: z.number().default(50),
   }),
 });

@@ -3,6 +3,18 @@ slug: law-and-constitutional-studies
 title: Law and Constitutional Studies
 summary: Constitutional law, criminal law, civil and commercial law, human rights, legal history and access to justice, including doctrinal analysis and empirical work on how law operates in practice.
 editorNote: Case comments should reach the editorial office within six months of the judgment, while the decision is still live.
+seoKeyword: Law Research Paper
+topics:
+  - "Recent Supreme Court and High Court judgments: case comments and critical analysis"
+  - "The new criminal laws (BNS, BNSS and BSA): implementation and early problems"
+  - "Bail, undertrial detention and prison conditions"
+  - "Fundamental rights, privacy and data protection"
+  - "Environmental law, climate litigation and the polluter pays principle"
+  - "Family law, women's rights and gender justice"
+  - "Labour codes and the rights of gig and platform workers"
+  - "Arbitration, mediation and Lok Adalats: access to justice"
+  - "Cyber law, AI regulation and digital evidence"
+  - "Legal aid, legal literacy and the working of district courts"
 order: 10
 ---
 

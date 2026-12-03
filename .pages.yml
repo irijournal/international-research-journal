@@ -40,6 +40,7 @@ content:
       - { name: currentIssueSlug, label: Current issue, type: string, description: "The file name of the issue that should appear under Current Issue, for example volume-1-issue-1" }
       - { name: web3formsKey, label: Contact form key, type: string, description: "Free access key from web3forms.com. Leave empty and the contact page shows an email button instead." }
       - { name: googleFormUrl, label: Online submission form URL, type: string, description: "The Google Form link. Every Submit button on the website opens it." }
+      - { name: whatsappNumber, label: WhatsApp number for authors, type: string, description: "With country code, for example 919876543210. When filled, a WhatsApp chat button appears on every page. Leave empty to hide." }
       - { name: callForPapersDeadline, label: Call for papers last date, type: string, description: "For example: 30 December 2026. Shown in the notice bar and on the home page. Leave empty to hide." }
       - { name: footerNote, label: Footer note, type: text }
       - name: social
@@ -163,6 +164,8 @@ content:
       - { name: title, label: Section title, type: string, required: true }
       - { name: summary, label: One line scope, type: text, required: true }
       - { name: editorNote, label: Note shown in the sidebar, type: text }
+      - { name: seoKeyword, label: "Search keyword (e.g. Law Research Paper)", type: string, description: "Used in the Google title: '<keyword> Publication: Call for Papers <year>'" }
+      - { name: topics, label: Topics we invite, type: string, list: true }
       - { name: order, label: Sort order, type: number }
       - { name: body, label: Full scope, type: rich-text }
 

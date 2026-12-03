@@ -24,7 +24,7 @@ Confirm all six statements below. If any one of them is not true, the manuscript
 
 ## What to send
 
-Prepare three files. You will upload all three in the [online submission form](https://forms.gle/3C8Ksvb4vjYAdRey5).
+Prepare three files. You will upload all three in the [online submission form](https://forms.gle/3C8Ksvb4vjYAdRey5). Ready-made Word templates for all three, in English and Hindi, are on the [manuscript template](/manuscript-template) page.
 
 **File one: the anonymous manuscript.** The full text with no author name, no institutional address, no acknowledgement section and no self identifying phrasing such as "as I argued in my earlier paper". Cite your own previous work in the third person, exactly as you would cite anyone else. Name the file `manuscript-anonymous.docx`.
 
