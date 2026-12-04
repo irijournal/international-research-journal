@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, mail, fullJournalName, snippet, whatsappLink } from '../lib/site';
+import { site, mail, fullJournalName, snippet, whatsappLink, socialLinks } from '../lib/site';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
@@ -36,6 +37,11 @@ const imageUrl = new URL(image, origin).toString();
 const home = new URL('/', origin).toString();
 const metaDescription = snippet(description, 160);
 
+const editorInChief = (await getCollection('board')).find((m) => m.data.role === 'Editor in Chief');
+const sections = (await getCollection('sections')).map((x) => x.data.title);
+const profiles = socialLinks.map((l) => l.url);
+const names = ['International Research Insights', 'International Research Insights Journal', 'IRI Journal', site.shortTitle];
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -45,7 +51,9 @@ const structuredData = {
       name: site.publisher,
       url: home,
       email: mail('general'),
+      alternateName: names,
       logo: { '@type': 'ImageObject', url: new URL('/images/logo-full.png', origin).toString(), width: 1200, height: 547 },
+      ...(profiles.length ? { sameAs: profiles } : {}),
       address: { '@type': 'PostalAddress', streetAddress: '85, Aath Visha, Kanasil, Tehsil Saipau', addressLocality: 'Dholpur', addressRegion: 'Rajasthan', postalCode: '328027', addressCountry: 'IN' },
     },
     {
@@ -53,7 +61,7 @@ const structuredData = {
       '@id': `${home}#website`,
       url: home,
       name: fullJournalName,
-      alternateName: ['International Research Insights', site.shortTitle],
+      alternateName: names,
       inLanguage: ['en', 'hi'],
       publisher: { '@id': `${home}#publisher` },
       potentialAction: {
@@ -66,10 +74,16 @@ const structuredData = {
       '@type': 'Periodical',
       '@id': `${home}#journal`,
       name: fullJournalName,
-      alternateName: site.shortTitle,
+      alternateName: names,
       url: home,
       description: site.tagline,
-      ...(site.issnOnline ? { issn: site.issnOnline, sameAs: [`https://portal.issn.org/resource/ISSN/${site.issnOnline}`] } : {}),
+      ...(site.issnOnline ? { issn: site.issnOnline } : {}),
+      sameAs: [...(site.issnOnline ? [`https://portal.issn.org/resource/ISSN/${site.issnOnline}`] : []), ...profiles],
+      ...(editorInChief
+        ? { editor: { '@type': 'Person', name: editorInChief.data.name, jobTitle: 'Editor in Chief', ...(editorInChief.data.orcid ? { sameAs: editorInChief.data.orcid } : {}) } }
+        : {}),
+      about: sections.map((name) => ({ '@type': 'Thing', name })),
+      keywords: 'peer-reviewed journal, open access journal, multidisciplinary journal, research paper publication, call for papers, Hindi research journal',
       publisher: { '@id': `${home}#publisher` },
       inLanguage: ['en', 'hi'],
       isAccessibleForFree: true,

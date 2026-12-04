@@ -10,6 +10,11 @@ type OptionalSettings = {
   callForPapersDeadline?: string;
   bingSiteVerification?: string;
   whatsappNumber?: string;
+  linkedinUrl?: string;
+  facebookUrl?: string;
+  xUrl?: string;
+  instagramUrl?: string;
+  youtubeUrl?: string;
 };
 
 export const site: typeof settings & OptionalSettings = settings;
@@ -53,3 +58,16 @@ export function whatsappLink(text = 'Hello, I would like to submit a research pa
   const digits = (site.whatsappNumber ?? '').replace(/\D/g, '');
   return digits.length >= 10 ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : '';
 }
+
+/** Official social profiles set in settings, for footer links and structured data. */
+export const socialLinks = (
+  [
+    ['LinkedIn', site.linkedinUrl],
+    ['Facebook', site.facebookUrl],
+    ['X', site.xUrl],
+    ['Instagram', site.instagramUrl],
+    ['YouTube', site.youtubeUrl],
+  ] as const
+)
+  .filter(([, url]) => typeof url === 'string' && /^https:\/\//.test(url))
+  .map(([label, url]) => ({ label, url: url as string }));

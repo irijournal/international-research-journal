@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { site, mail, issnLine, byOrder, fullJournalName, submitUrl, submitIsExternal } from '../lib/site';
+import { site, mail, issnLine, byOrder, fullJournalName, submitUrl, submitIsExternal, socialLinks } from '../lib/site';
 
 const pages = (await getCollection('pages')).sort(byOrder);
 const authorPages = pages.filter((p) => p.data.navGroup === 'For Authors');
@@ -26,6 +26,7 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/about">About the Journal</a></li>
+          <li><a href="/journal-particulars">Journal Particulars</a></li>
           <li><a href="/editorial-board">Editorial Board</a></li>
           <li><a href="/current">Current Issue</a></li>
           <li><a href="/archives">Archives</a></li>
@@ -71,6 +72,7 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
           <li><a href={`mailto:${mail('submissions')}`}>{mail('submissions')}</a></li>
           {site.phone ? <li>{site.phone}</li> : null}
           <li><a href="/contact">Contact form</a></li>
+          {socialLinks.map((l) => <li><a href={l.url} rel="me noopener" target="_blank">{l.label}</a></li>)}
         </ul>
       </div>
     </div>

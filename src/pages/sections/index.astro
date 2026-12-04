@@ -9,13 +9,14 @@ const sections = (await getCollection('sections')).sort(byOrder);
 
 <Base
   title="Research sections"
-  description={`The research sections of ${site.journalTitle}, with the scope of each and the kind of manuscript the editors are looking for.`}
+  seoTitle="Call for Papers by Subject: Seven Research Sections"
+  description="Choose your subject: law, nursing and health, Hindi, history, education, social science or environment. Scope, topics and how to submit in each section."
 >
   <PageHead
     eyebrow="Scope"
     title="Research sections"
     lede="The journal is multidisciplinary by design, not by accident. Work is commissioned and reviewed within named sections so that every manuscript reaches reviewers who know the field. Choose the section that fits your argument and name it in your covering letter."
-    crumbs={[{ label: 'Research sections' }]}
+    crumbs={[{ label: 'For Authors', href: '/for-authors' }, { label: 'Research Sections' }]}
   />
 
   <section class="band">
@@ -25,7 +26,7 @@ const sections = (await getCollection('sections')).sort(byOrder);
           <article class="card">
             <h3><a href={`/sections/${section.id}`}>{section.data.title}</a></h3>
             <p>{section.data.summary}</p>
-            <a class="card-link" href={`/sections/${section.id}`}>Full scope</a>
+            <a class="card-link" href={`/sections/${section.id}`}>{section.data.seoKeyword ? `${section.data.seoKeyword.charAt(0)}${section.data.seoKeyword.slice(1).toLowerCase().replace(/\bhindi\b/, 'Hindi')} publication: topics and how to submit` : 'Scope and how to submit'}</a>
           </article>
         ))}
       </div>

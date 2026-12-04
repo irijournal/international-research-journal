@@ -34,6 +34,7 @@ export async function GET({ site }) {
     '/call-for-papers',
     '/manuscript-template',
     '/publish-research-paper-for-students',
+    '/journal-particulars',
     '/hindi-shodh-patra-prakashan',
     ...pages.map((p) => `/${p.id}`),
     ...articles.map((a) => `/articles/${a.id}`),

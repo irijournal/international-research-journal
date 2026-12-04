@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection, render } from 'astro:content';
-import { mail } from '../../lib/site';
+import { mail, site } from '../../lib/site';
 
 export async function getStaticPaths() {
   const announcements = await getCollection('announcements');
@@ -21,12 +21,15 @@ const { Content } = await render(announcement);
     eyebrow={announcement.data.date}
     title={announcement.data.title}
     lede={announcement.data.summary}
-    crumbs={[{ label: 'Announcements', href: '/announcements' }, { label: announcement.data.title }]}
+    crumbs={[{ label: 'About', href: '/about' }, { label: 'Announcements', href: '/announcements' }, { label: announcement.data.title.length > 48 ? `${announcement.data.title.slice(0, 46).replace(/\s+\S*$/, '')}…` : announcement.data.title }]}
   />
 
   <section class="band">
     <div class="wrap layout-split">
       <div class="prose">
+        {announcement.id.startsWith('call-for-papers-') && (
+          <p class="post-cta" style="margin-top:0"><strong>This call has closed.</strong> The current call for papers is open{site.callForPapersDeadline ? `, with the last date of submission ${site.callForPapersDeadline}` : ''}. <a href="/call-for-papers">See the current call for papers</a>.</p>
+        )}
         <Content />
       </div>
       <aside class="sidebar">

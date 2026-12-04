@@ -52,6 +52,19 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
           </div>
         </section>
 
+        <section class="panel" aria-labelledby="publish-h">
+          <h2 id="publish-h">Publish Your Research Paper <a href="/for-authors">Guide for authors</a></h2>
+          <p>Peer-reviewed publication with {issnLine()}, in English or Hindi. A written reply within seven working days; processing charges only after acceptance.{site.callForPapersDeadline ? ` Last date of submission: ${site.callForPapersDeadline}.` : ''}</p>
+          <ul class="sections-list">
+            {sections.map((section) => (
+              <li><a href={`/sections/${section.id}`}>{section.data.seoKeyword ? `${section.data.seoKeyword.charAt(0)}${section.data.seoKeyword.slice(1).toLowerCase().replace(/\bhindi\b/, 'Hindi')} publication` : section.data.title}</a></li>
+            ))}
+            <li><a href="/hindi-shodh-patra-prakashan">हिंदी शोध-पत्र प्रकाशन</a></li>
+            <li><a href="/publish-research-paper-for-students">Publication for students and scholars</a></li>
+            <li><a href="/manuscript-template">Research paper format and Word template</a></li>
+          </ul>
+        </section>
+
         <section class="panel" aria-labelledby="about-h">
           <h2 id="about-h">About the Journal <a href="/about">Read more</a></h2>
           <p>
@@ -248,6 +261,9 @@ const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
             <li><a href={submitUrl} {...external}>Submit Online</a></li>
             <li><a href="/for-authors">Guide for Authors</a></li>
             <li><a href="/call-for-papers">Call for Papers</a></li>
+            <li><a href="/manuscript-template">Manuscript Template</a></li>
+            <li><a href="/publish-research-paper-for-students">Students and Scholars</a></li>
+            <li><a href="/journal-particulars">Journal Particulars</a></li>
             {authorPages.map((p) => <li><a href={`/${p.id}`}>{p.data.navLabel}</a></li>)}
           </ul>
         </nav>

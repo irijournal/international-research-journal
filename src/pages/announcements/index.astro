@@ -11,13 +11,14 @@ const announcements = (await getCollection('announcements')).sort(
 
 <Base
   title="Announcements"
+  seoTitle="Journal News: Calls for Papers and Notices"
   description={`Calls for papers, editorial notices and policy updates from ${site.journalTitle}.`}
 >
   <PageHead
     eyebrow="Notices"
     title="Announcements"
     lede="Calls for papers, changes to policy, reviewer invitations and editorial notices. Everything that affects authors is announced here first and dated."
-    crumbs={[{ label: 'Announcements' }]}
+    crumbs={[{ label: 'About', href: '/about' }, { label: 'Announcements' }]}
   />
 
   <section class="band">

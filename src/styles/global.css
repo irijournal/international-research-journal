@@ -415,3 +415,7 @@ textarea { min-height: 8rem; resize: vertical; }
 .topics ul { columns: 2; column-gap: 2rem; }
 @media (max-width: 700px) { .topics ul { columns: 1; } }
 .prose .downloads, .prose .checklist { padding-left: 0; }
+.prose table.particulars { display: table; width: 100%; table-layout: fixed; overflow: visible; }
+.particulars th { width: 34%; text-align: left; vertical-align: top; }
+.particulars td { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .particulars th { width: 40%; } }

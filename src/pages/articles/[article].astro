@@ -123,7 +123,7 @@ const articleLd = {
       ...(issue
         ? [{ label: `Volume ${issue.data.volume}, Issue ${issue.data.number}`, href: `/archives/${issue.id}` }]
         : []),
-      { label: 'Article' },
+      { label: article.data.title.length > 48 ? `${article.data.title.slice(0, 46).replace(/\s+\S*$/, '')}…` : article.data.title },
     ]}
   />
 

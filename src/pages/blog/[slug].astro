@@ -16,6 +16,7 @@ const { Content } = await render(post);
 const board = await getCollection('board');
 const member = board.find((m) => m.data.name === post.data.author);
 const category = CATEGORIES.find((c) => c.name === post.data.category) ?? CATEGORIES[0];
+const sectionKeyword = category.section ? (await getCollection('sections')).find((s) => s.id === category.section)?.data.seoKeyword : undefined;
 // Related posts rotate through the category, so every explainer receives links from others.
 const sameCategory = posts.filter((p) => p.data.category === post.data.category);
 const at = sameCategory.findIndex((p) => p.id === post.id);
@@ -92,7 +93,7 @@ const ld = {
         </p>
         <p class="post-submit">
           {post.data.lang === 'hi' ? 'इस विषय पर शोध कर रहे हैं? ' : `Researching ${category.section ? category.name : 'a paper'}? `}
-          <a href={category.section ? `/sections/${category.section}` : '/for-authors'}>{post.data.lang === 'hi' ? 'अपना शोध-पत्र प्रकाशित करें' : 'Publish it with us'}</a>
+          <a href={post.data.lang === 'hi' ? '/hindi-shodh-patra-prakashan' : category.section ? `/sections/${category.section}` : '/for-authors'}>{post.data.lang === 'hi' ? 'हिंदी शोध-पत्र प्रकाशन' : sectionKeyword ? `${sectionKeyword.charAt(0)}${sectionKeyword.slice(1).toLowerCase().replace(/\bhindi\b/, 'Hindi')} publication: call for papers` : 'Research paper publication guide'}</a>
           {post.data.lang === 'hi' ? ' · शुल्क केवल स्वीकृति के बाद।' : ' · peer reviewed, fee only after acceptance.'}
         </p>
         <div class="prose" lang={post.data.lang} data-post-body>

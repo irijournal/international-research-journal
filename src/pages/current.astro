@@ -21,7 +21,7 @@ const articles = (await getCollection('articles'))
     eyebrow={`${issue.data.period} ${issue.data.year}`}
     title={`Volume ${issue.data.volume}, Issue ${issue.data.number}`}
     lede={issue.data.summary}
-    crumbs={[{ label: 'Current issue' }]}
+    crumbs={[{ label: 'Archives', href: '/archives' }, { label: 'Current Issue' }]}
   />
   <IssueView issue={issue} articles={articles} />
 </Base>

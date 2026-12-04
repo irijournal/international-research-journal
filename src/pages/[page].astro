@@ -24,7 +24,7 @@ const related = (await getCollection('pages'))
     lede={page.data.summary}
     crumbs={[
       ...(page.data.navGroup === 'For Authors' ? [{ label: 'For Authors', href: '/for-authors' }] : []),
-      ...(page.data.navGroup === 'About' && page.id !== 'about' ? [{ label: 'About', href: '/about' }] : []),
+      ...((page.data.navGroup === 'About' || page.data.navGroup === 'Standalone' || page.data.navGroup === 'Footer only') && page.id !== 'about' ? [{ label: 'About', href: '/about' }] : []),
       { label: page.data.title },
     ]}
   />

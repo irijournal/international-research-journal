@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { site, mail, byOrder, fullJournalName, submitUrl, submitIsExternal, socialLinks } from '../lib/site';
+
+const sections = (await getCollection('sections')).sort(byOrder);
+const eic = (await getCollection('board')).find((m) => m.data.role === 'Editor in Chief');
+const external = submitIsExternal ? { target: '_blank', rel: 'noopener' } : {};
+const origin = Astro.site ?? new URL('https://internationalresearchinsights.com');
+
+const rows: [string, string][] = [
+  ['Title of the journal', fullJournalName],
+  ['Abbreviated title', site.shortTitle],
+  ['ISSN (Online)', site.issnOnline ?? ''],
+  ['Frequency', site.frequency],
+  ['Publication format', site.publicationFormat],
+  ['Subject', `${site.subject}: ${sections.map((s) => s.data.title).join(', ')}`],
+  ['Languages', site.languages],
+  ['Starting year', site.foundedYear],
+  ['Peer review', site.reviewModel],
+  ['Access', site.accessModel],
+  ['Licence', site.licence],
+  ['Publisher', site.publisher],
+  ['Publisher address', site.publisherAddress],
+  ['Place of publication', site.placeOfPublication],
+  ['Editorial office', site.editorialOfficeAddress],
+  ...(eic ? [['Editor in Chief', [eic.data.name, eic.data.qualification, eic.data.designation, eic.data.institution].filter(Boolean).join(', ')] as [string, string]] : []),
+  ['Email', `${mail('general')} (general), ${mail('submissions')} (submissions)`],
+  ...(site.phone ? [['Phone', site.phone] as [string, string]] : []),
+  ['Website', new URL('/', origin).toString()],
+];
+---
+
+<Base
+  title="Journal Particulars"
+  seoTitle="Journal Particulars: ISSN 2839-7134, Publisher, Frequency"
+  description={`Key details of ${site.journalTitle.split(':')[0]}: ISSN ${site.issnOnline} (Online), publisher, editor in chief, frequency, languages, subjects, licence and contact.`}
+>
+  <PageHead
+    eyebrow="About the journal"
+    title="Journal particulars"
+    lede="The official details of the journal in one place, for authors, librarians, indexing services and institutions."
+    crumbs={[{ label: 'About', href: '/about' }, { label: 'Journal Particulars' }]}
+  />
+
+  <section class="band">
+    <div class="wrap layout-split">
+      <div class="prose" style="max-width:none">
+        <table class="particulars">
+          <tbody>
+            {rows.filter(([, v]) => v).map(([k, v]) => (
+              <tr><th scope="row">{k}</th><td>{k === 'ISSN (Online)' ? <a href={`https://portal.issn.org/resource/ISSN/${v}`} rel="noopener" target="_blank">{v}</a> : v}</td></tr>
+            ))}
+            {socialLinks.length > 0 && (
+              <tr><th scope="row">Official profiles</th><td>{socialLinks.map((l, i) => <>{i > 0 && ', '}<a href={l.url} rel="me noopener" target="_blank">{l.label}</a></>)}</td></tr>
+            )}
+          </tbody>
+        </table>
+        <p>Full policies: <a href="/peer-review-policy">peer review</a>, <a href="/publication-ethics">publication ethics</a>, <a href="/plagiarism-policy">plagiarism</a>, <a href="/open-access-and-charges">open access</a>, <a href="/processing-charges">processing charges</a>, <a href="/copyright-and-licensing">copyright and licensing</a> and <a href="/indexing-and-preservation">indexing and preservation</a>. Board: <a href="/editorial-board">editorial board</a>.</p>
+      </div>
+      <aside class="sidebar">
+        <h2>Submit your paper</h2>
+        <p style="font-size:0.92rem">{site.callForPapersDeadline ? `Last date: ${site.callForPapersDeadline}. ` : ''}Fee only after acceptance.</p>
+        <a class="btn btn-primary btn-block" href={submitUrl} {...external}>Submit Online</a>
+        <h2 style="margin-top:1.4rem">For authors</h2>
+        <ul>
+          <li><a href="/for-authors">Guide for authors</a></li>
+          <li><a href="/call-for-papers">Call for Papers</a></li>
+          <li><a href="/manuscript-template">Manuscript template</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
