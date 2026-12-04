@@ -41,6 +41,7 @@ content:
       - { name: web3formsKey, label: Contact form key, type: string, description: "Free access key from web3forms.com. Leave empty and the contact page shows an email button instead." }
       - { name: googleFormUrl, label: Online submission form URL, type: string, description: "The Google Form link. Every Submit button on the website opens it." }
       - { name: whatsappNumber, label: WhatsApp number for authors, type: string, description: "With country code, for example 919876543210. When filled, a WhatsApp chat button appears on every page. Leave empty to hide." }
+      - { name: bingSiteVerification, label: Bing verification code, type: string, description: "Only if Bing asks for an HTML meta tag: paste just the content value, e.g. 1A2B3C4D5E6F. Leave empty otherwise." }
       - { name: linkedinUrl, label: LinkedIn page URL, type: string, description: "Full https:// link to the journal's LinkedIn page. Shown in the footer and tells Google it is the official profile." }
       - { name: facebookUrl, label: Facebook page URL, type: string }
       - { name: xUrl, label: X (Twitter) profile URL, type: string }
